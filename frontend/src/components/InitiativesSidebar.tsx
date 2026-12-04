@@ -18,7 +18,7 @@ interface Props {
   onClose: () => void;
 }
 
-const NAVY = '#1a1f3c';
+const NAVY = '#37352F';
 
 export const STATUS: Record<InitiativeStatus, { label: string; color: string; bg: string; border: string }> = {
   in_progress: { label: 'In Progress', color: '#c2410c', bg: '#fff7ed', border: '#fed7aa' },

@@ -16,9 +16,9 @@ interface Props {
   onSchedule: (ticket: Ticket, sprintId: string) => Promise<void>;
 }
 
-const NAVY = '#1a1f3c';
-const ACCENT = '#e8390e';
-const ACCENT_TEXT = '#c73009';
+const NAVY = '#37352F';
+const ACCENT = '#C2410C';
+const ACCENT_TEXT = '#C2410C';
 
 const PRIORITY_STYLE: Record<string, React.CSSProperties> = {
   low: { color: '#6b7280', background: '#f9fafb', border: '1px solid #d1d5db' },
@@ -98,7 +98,7 @@ export default function BacklogSection({
             aria-label="Search the backlog"
             className="order-last w-full sm:order-none sm:w-48 px-3 py-1.5 text-sm rounded-lg border border-gray-200 outline-none"
             style={{ color: '#111827' }}
-            onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+            onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
             onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
           />
         )}

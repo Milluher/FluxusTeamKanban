@@ -35,8 +35,8 @@ const ToolbarBtn = ({
     title={title}
     className="flex items-center justify-center w-7 h-7 rounded-md text-xs font-semibold transition-all duration-100 flex-shrink-0"
     style={{
-      background: active ? '#fff7f5' : 'transparent',
-      color: active ? '#c73009' : '#6b7280',
+      background: active ? '#FFF4ED' : 'transparent',
+      color: active ? '#C2410C' : '#6b7280',
       border: active ? '1px solid #fbd5c8' : '1px solid transparent',
     }}
     onMouseEnter={(e) => {
@@ -137,8 +137,8 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Add a
       className="rounded-lg overflow-hidden transition-all duration-150"
       style={{ border: '1px solid #e5e7eb' }}
       onFocus={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = '#e8390e';
-        (e.currentTarget as HTMLDivElement).style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+        (e.currentTarget as HTMLDivElement).style.borderColor = '#C2410C';
+        (e.currentTarget as HTMLDivElement).style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) {
@@ -181,8 +181,8 @@ export default function RichTextEditor({ content, onChange, placeholder = 'Add a
           className="text-xs font-medium rounded-md px-1.5 py-1 outline-none transition-all duration-100 flex-shrink-0"
           style={{
             border: headingLevel ? '1px solid #fbd5c8' : '1px solid #e5e7eb',
-            background: headingLevel ? '#fff7f5' : 'white',
-            color: headingLevel ? '#c73009' : '#6b7280',
+            background: headingLevel ? '#FFF4ED' : 'white',
+            color: headingLevel ? '#C2410C' : '#6b7280',
             height: '28px',
           }}
         >

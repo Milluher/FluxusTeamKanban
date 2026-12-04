@@ -196,8 +196,8 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
 
   const focusHandlers = {
     onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      e.currentTarget.style.borderColor = '#e8390e';
-      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+      e.currentTarget.style.borderColor = '#C2410C';
+      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
     },
     onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       e.currentTarget.style.borderColor = '#e5e7eb';
@@ -217,7 +217,7 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
       >
         {/* Header */}
         <div className="px-4 sm:px-6 py-4 flex items-center justify-between border-b border-gray-200 sticky top-0 bg-white z-10">
-          <h2 className="text-base font-bold" style={{ color: '#1a1f3c' }}>New Ticket</h2>
+          <h2 className="text-base font-bold" style={{ color: '#37352F' }}>New Ticket</h2>
           <button
             onClick={onClose}
             aria-label="Close new ticket dialog"
@@ -540,7 +540,7 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
                 </svg>
                 Dependencies
                 {selectedDeps.length > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold" style={{ background: '#fff7f5', color: '#c73009' }}>
+                  <span className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold" style={{ background: '#FFF4ED', color: '#C2410C' }}>
                     {selectedDeps.length}
                   </span>
                 )}
@@ -554,9 +554,9 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
                   else { setDepSearch(''); setDepResults([]); }
                 }}
                 className="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all duration-150"
-                style={{ color: '#c73009', borderColor: '#e8390e', background: 'white' }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#c73009'; e.currentTarget.style.color = 'white'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#c73009'; }}
+                style={{ color: '#C2410C', borderColor: '#C2410C', background: 'white' }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#C2410C'; e.currentTarget.style.color = 'white'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#C2410C'; }}
               >
                 + Add
               </button>
@@ -642,9 +642,9 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
               type="submit"
               disabled={saving}
               className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all duration-150 disabled:opacity-50"
-              style={{ background: '#c73009' }}
-              onMouseEnter={(e) => { if (!saving) e.currentTarget.style.background = '#c73009'; }}
-              onMouseLeave={(e) => { if (!saving) e.currentTarget.style.background = '#c73009'; }}
+              style={{ background: '#C2410C' }}
+              onMouseEnter={(e) => { if (!saving) e.currentTarget.style.background = '#C2410C'; }}
+              onMouseLeave={(e) => { if (!saving) e.currentTarget.style.background = '#C2410C'; }}
             >
               {saving ? 'Creating...' : 'Create Ticket'}
             </button>

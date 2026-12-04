@@ -11,6 +11,8 @@ import PersonasPanel from './PersonasPanel';
 import NotificationBell from './NotificationBell';
 import ProfileModal from './ProfileModal';
 import Avatar from './Avatar';
+import api from '@/lib/api';
+import { avatarColor } from '@/lib/avatar';
 
 type Section = 'boards' | 'admin';
 
@@ -165,93 +167,139 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
     router.push('/');
   };
 
-  const navLink = (section: Section, href: string, label: string) => (
-    <Link
-      href={href}
-      aria-current={current === section ? 'page' : undefined}
-      className={`text-sm px-2.5 sm:px-3 py-1.5 rounded-lg font-medium transition-colors ${
-        current === section ? 'text-gray-900 bg-gray-100' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'
-      }`}
-    >
+  // The boards listed in the sidebar. Fetched here rather than passed in so that
+  // every page shows the same list without each one loading it.
+  const [boards, setBoards] = useState<{ id: string; name: string }[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    let live = true;
+    api
+      .get('/boards')
+      .then(({ data }) => {
+        if (live && Array.isArray(data)) setBoards(data.map((b: { id: string; name: string }) => ({ id: b.id, name: b.name })));
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [user]);
+
+  const sideRow = (active: boolean) =>
+    `w-full flex items-center gap-2.5 px-2 min-h-[34px] rounded-md text-sm text-left transition-colors ${
+      active ? 'bg-[#EBEBE8] text-ink font-semibold' : 'text-ink hover:bg-hover'
+    }`;
+
+  const sideLink = (section: Section, href: string, label: string, icon: ReactNode) => (
+    <Link href={href} aria-current={current === section && !boardId ? 'page' : undefined} className={sideRow(current === section && !boardId)}>
+      <span className="text-muted flex-shrink-0"><PanelIcon>{icon}</PanelIcon></span>
       {label}
     </Link>
   );
 
   return (
     <>
-      <nav className="bg-white border-b border-gray-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-10 h-14 flex-shrink-0">
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <Link href="/dashboard" className="flex items-center gap-2.5 flex-shrink-0" aria-label="FluxusTeam home">
-            <Image src="/logo.png" width={28} height={28} alt="" className="rounded-md" />
-            <span className="font-bold text-base tracking-tight hidden sm:inline" style={{ color: '#1a1f3c' }}>
-              FluxusTeam
-            </span>
+      {/* Wide screens: a quiet workspace sidebar, Notion-style, so the top bar
+          is left to the page you are on. */}
+      {user && (
+        <div
+          className="app-sidebar hidden md:flex fixed inset-y-0 left-0 z-20 w-60 flex-col gap-5 bg-canvas border-r border-line px-2.5 py-3 overflow-y-auto"
+        >
+          <Link href="/dashboard" className="flex items-center gap-2.5 px-2 py-1.5" aria-label="FluxusTeam home">
+            <Image src="/logo.png" width={22} height={22} alt="" className="rounded-md" />
+            <span className="font-semibold text-[15px] text-ink">FluxusTeam</span>
           </Link>
-          {breadcrumb && (
-            <>
-              <span className="text-gray-300 hidden sm:inline" aria-hidden="true">/</span>
-              <div className="min-w-0">{breadcrumb}</div>
-            </>
+
+          <nav aria-label="Main" className="flex flex-col gap-0.5">
+            {sideLink('boards', '/dashboard', 'Home', <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" />)}
+          </nav>
+
+          {boards.length > 0 && (
+            <div className="flex flex-col gap-0.5">
+              <p className="px-2 pb-1 text-xs font-semibold text-muted">Boards</p>
+              {boards.map((b) => (
+                <Link
+                  key={b.id}
+                  href={`/board/${b.id}`}
+                  aria-current={boardId === b.id ? 'page' : undefined}
+                  className={sideRow(boardId === b.id)}
+                >
+                  <span aria-hidden="true" className="w-2.5 h-2.5 rounded-[3px] flex-shrink-0" style={{ background: avatarColor(b.name) }} />
+                  <span className="truncate">{b.name}</span>
+                </Link>
+              ))}
+            </div>
           )}
-        </div>
 
-        <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
-          {actions}
-
-          {/* Wide screens: everything in reach, in one row. */}
-          <div className="hidden sm:flex items-center gap-1 sm:gap-3">
-            {user && PANELS.map((p) => (
+          <nav aria-label="Workspace tools" className="mt-auto flex flex-col gap-0.5">
+            {PANELS.map((p) => (
               <button
                 key={p.key}
                 onClick={() => togglePanel(p.key)}
                 aria-expanded={panel === p.key}
                 aria-label={p.label}
-                className={`flex items-center gap-1.5 text-sm px-2.5 sm:px-3 py-1.5 rounded-lg font-medium transition-colors ${
-                  panel === p.key ? 'text-gray-900 bg-gray-100' : 'text-gray-500 hover:text-gray-800 hover:bg-gray-50'
-                }`}
+                className={sideRow(panel === p.key)}
               >
-                <PanelIcon>{p.icon}</PanelIcon>
-                <span className="hidden lg:inline">{p.label === 'Riverly Dictionary' ? 'Dictionary' : p.label}</span>
+                <span className="text-muted flex-shrink-0"><PanelIcon>{p.icon}</PanelIcon></span>
+                {p.label === 'Riverly Dictionary' ? 'Dictionary' : p.label}
               </button>
             ))}
-            {navLink('boards', '/dashboard', 'Boards')}
-            {user?.role === 'admin' && (
-              <Link
-                href="/admin"
-                aria-current={current === 'admin' ? 'page' : undefined}
-                className="text-sm px-2.5 sm:px-3 py-1.5 rounded-lg font-medium border transition-all duration-150"
-                style={{ color: '#c73009', borderColor: '#e8390e', background: current === 'admin' ? '#fff7f5' : 'white' }}
-              >
-                Admin
-              </Link>
-            )}
-          </div>
+            {user.role === 'admin' &&
+              sideLink('admin', '/admin', 'Admin', <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" />)}
+            <button
+              onClick={() => setShowProfile(true)}
+              aria-label={`Account menu for ${user.name}`}
+              className="mt-2 pt-3 border-t border-line flex items-center gap-2.5 px-2 min-h-[44px] rounded-md text-left hover:bg-hover transition-colors"
+            >
+              <Avatar name={user.name} className="w-7 h-7 text-[11px]" decorative />
+              <span className="min-w-0 flex flex-col">
+                <span className="text-sm font-medium text-ink truncate">{user.name}</span>
+                <span className="text-xs text-muted truncate">{user.email}</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+      )}
+
+      <nav className="bg-white/95 backdrop-blur border-b border-line px-4 sm:px-6 flex items-center justify-between sticky top-0 z-10 h-12 flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <Link href="/dashboard" className={`flex items-center gap-2.5 flex-shrink-0 ${user ? 'md:hidden' : ''}`} aria-label="FluxusTeam home">
+            <Image src="/logo.png" width={24} height={24} alt="" className="rounded-md" />
+            <span className="font-semibold text-[15px] text-ink hidden sm:inline">FluxusTeam</span>
+          </Link>
+          {breadcrumb && (
+            <>
+              <span className={`text-gray-300 hidden sm:inline ${user ? 'md:hidden' : ''}`} aria-hidden="true">/</span>
+              <div className="min-w-0">{breadcrumb}</div>
+            </>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+          {actions}
 
           {/* Kept visible at every width: a notification you cannot see is a
-              notification you do not get, and the account menu is the way out. */}
+              notification you do not get. */}
           {user && <NotificationBell userId={user.id} />}
+
+          {/* Below `md` there is no sidebar, so the account and the rest of the
+              nav live up here. */}
           {user && (
             <button
               onClick={() => setShowProfile(true)}
-              className="flex items-center gap-2 min-h-[44px] px-1 rounded-lg hover:bg-gray-50 transition-colors"
+              className="md:hidden flex items-center gap-2 min-h-[44px] px-1 rounded-lg hover:bg-hover transition-colors"
               aria-label={`Account menu for ${user.name}`}
             >
               <Avatar name={user.name} className="w-8 h-8 text-xs" decorative />
-              <span className="hidden md:block text-sm font-medium text-gray-700">{user.name}</span>
             </button>
           )}
 
-          {/* Phones: one button for all of it, with the labels an icon row has
-              to hide. */}
           {user && (
-            <div className="sm:hidden relative" ref={menuRef}>
+            <div className="md:hidden relative" ref={menuRef}>
               <button
                 onClick={() => setShowMenu((open) => !open)}
                 aria-expanded={showMenu}
                 aria-haspopup="menu"
                 aria-label="More"
                 className={`w-11 h-11 flex items-center justify-center rounded-lg transition-colors ${
-                  showMenu ? 'text-gray-900 bg-gray-100' : 'text-gray-500 hover:bg-gray-50'
+                  showMenu ? 'text-ink bg-hover' : 'text-muted hover:bg-hover'
                 }`}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -265,14 +313,12 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                 <div
                   role="menu"
                   aria-label="More"
-                  className="absolute right-0 top-full mt-2 min-w-[220px] max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-lg py-1.5 z-30"
+                  className="absolute right-0 top-full mt-2 min-w-[220px] max-w-[calc(100vw-2rem)] bg-white border border-line rounded-xl shadow-lg py-1.5 z-30"
                 >
-                  {/* Whatever the page could not fit in the bar, first:
-                      it is the most specific thing to where you are. */}
                   {menuExtras && (
                     <>
                       <div onClick={() => setShowMenu(false)}>{menuExtras}</div>
-                      <div className="my-1.5 border-t border-gray-100" />
+                      <div className="my-1.5 border-t border-line" />
                     </>
                   )}
 
@@ -282,15 +328,15 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                       role="menuitem"
                       onClick={() => openPanelFromMenu(p.key)}
                       className={`w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-medium text-left transition-colors ${
-                        panel === p.key ? 'text-gray-900 bg-gray-50' : 'text-gray-700 hover:bg-gray-50'
+                        panel === p.key ? 'text-ink bg-canvas' : 'text-ink hover:bg-canvas'
                       }`}
                     >
-                      <span className="text-gray-500 flex-shrink-0"><PanelIcon>{p.icon}</PanelIcon></span>
+                      <span className="text-muted flex-shrink-0"><PanelIcon>{p.icon}</PanelIcon></span>
                       {p.label}
                     </button>
                   ))}
 
-                  <div className="my-1.5 border-t border-gray-100" />
+                  <div className="my-1.5 border-t border-line" />
 
                   <Link
                     href="/dashboard"
@@ -298,13 +344,11 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                     onClick={() => setShowMenu(false)}
                     aria-current={current === 'boards' ? 'page' : undefined}
                     className={`w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-medium transition-colors ${
-                      current === 'boards' ? 'text-gray-900 bg-gray-50' : 'text-gray-700 hover:bg-gray-50'
+                      current === 'boards' ? 'text-ink bg-canvas' : 'text-ink hover:bg-canvas'
                     }`}
                   >
-                    <span className="text-gray-500 flex-shrink-0">
-                      <PanelIcon>
-                        <path d="M3 3h6v12H3V3zm8 0h6v8h-6V3zm8 0h2v18h-2V3zM3 17h6v4H3v-4zm8-4h6v8h-6v-8z" />
-                      </PanelIcon>
+                    <span className="text-muted flex-shrink-0">
+                      <PanelIcon><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></PanelIcon>
                     </span>
                     Boards
                   </Link>
@@ -315,14 +359,10 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                       role="menuitem"
                       onClick={() => setShowMenu(false)}
                       aria-current={current === 'admin' ? 'page' : undefined}
-                      className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-semibold transition-colors hover:bg-gray-50"
-                      style={{ color: '#c73009' }}
+                      className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-medium text-ink transition-colors hover:bg-canvas"
                     >
-                      <span className="flex-shrink-0">
-                        <PanelIcon>
-                          <circle cx="12" cy="12" r="3" />
-                          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                        </PanelIcon>
+                      <span className="text-muted flex-shrink-0">
+                        <PanelIcon><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /></PanelIcon>
                       </span>
                       Admin
                     </Link>

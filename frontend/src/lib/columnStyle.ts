@@ -13,7 +13,7 @@ export interface ColumnStyle {
 const COLUMN_STYLES: Record<string, ColumnStyle> = {
   'Backlog':     { dot: '#94a3b8', badgeBg: '#f1f5f9', badgeText: '#475569' },
   'To Do':       { dot: '#60a5fa', badgeBg: '#eff6ff', badgeText: '#2563eb' },
-  'In Progress': { dot: '#e8390e', badgeBg: '#fff7f5', badgeText: '#c73009' },
+  'In Progress': { dot: '#C2410C', badgeBg: '#FFF4ED', badgeText: '#C2410C' },
   'Review':      { dot: '#a78bfa', badgeBg: '#f5f3ff', badgeText: '#7c3aed' },
   'Done':        { dot: '#34d399', badgeBg: '#ecfdf5', badgeText: '#047857' },
 };

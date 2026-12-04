@@ -475,7 +475,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
         <span key={keyPrefix}>
           {parts.map((part, i) =>
             i % 2 === 1
-              ? <span key={i} className="font-semibold" style={{ color: '#c73009' }}>@{part}</span>
+              ? <span key={i} className="font-semibold" style={{ color: '#C2410C' }}>@{part}</span>
               : <span key={i}>{part}</span>
           )}
         </span>
@@ -504,8 +504,8 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
 
   const inputFocusHandlers = {
     onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      e.currentTarget.style.borderColor = '#e8390e';
-      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+      e.currentTarget.style.borderColor = '#C2410C';
+      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
     },
     onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       e.currentTarget.style.borderColor = '#e5e7eb';
@@ -526,11 +526,11 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
         aria-modal="true"
         aria-label={`Ticket: ${ticket.title}`}
         tabIndex={-1}
-        className="w-full sm:max-w-4xl max-h-[92vh] sm:max-h-[90vh] overflow-hidden rounded-t-2xl sm:rounded-xl flex flex-col bg-white shadow-xl border border-gray-200 outline-none"
+        className="w-full sm:max-w-5xl max-h-[92vh] sm:max-h-[90vh] overflow-hidden rounded-t-2xl sm:rounded-xl flex flex-col bg-white shadow-xl border border-line outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between px-4 sm:px-6 py-4 flex-shrink-0 border-b border-gray-200 sticky top-0 bg-white z-10">
+        <div className="flex items-start justify-between px-4 sm:px-8 pt-6 pb-4 flex-shrink-0 border-b border-line sticky top-0 bg-white z-10">
           <div className="flex-1 mr-4">
             {editingField === 'title' ? (
               <input
@@ -541,8 +541,8 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                   if (e.key === 'Escape') { e.stopPropagation(); cancelField('title'); }
                   if (e.key === 'Enter') { e.preventDefault(); commitField('title'); }
                 }}
-                className="w-full text-lg font-bold text-gray-900 outline-none pb-1 bg-white"
-                style={{ borderBottom: '2px solid #e8390e' }}
+                className="w-full text-xl sm:text-2xl font-bold tracking-tight text-ink outline-none pb-1 bg-white"
+                style={{ borderBottom: '2px solid #C2410C' }}
                 autoFocus
               />
             ) : (
@@ -552,10 +552,10 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                 aria-label="Edit title"
                 className="w-full text-left rounded outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
               >
-                <h2 className="text-lg font-bold leading-snug" style={{ color: '#1a1f3c' }}>{ticket.title}</h2>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug text-ink">{ticket.title}</h2>
               </button>
             )}
-            <p className="text-xs mt-1 text-gray-500">
+            <p className="text-xs mt-1 text-muted">
               Created by {ticket.createdBy?.name} &middot; {formatDay(ticket.createdAt)}
             </p>
           </div>
@@ -575,7 +575,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
             <button
               onClick={onClose}
               aria-label="Close ticket"
-              className="w-8 h-8 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-lg text-gray-500 bg-gray-100 transition-all duration-150 hover:bg-gray-200 hover:text-gray-700 ml-1"
+              className="w-8 h-8 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-lg text-muted transition-all duration-150 hover:bg-hover hover:text-ink ml-1"
             >
               ×
             </button>
@@ -585,76 +585,10 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
         {/* Body — stacked on mobile, two columns on desktop */}
         <div className="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden">
           {/* Left: details */}
-          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-5 lg:border-r border-gray-100">
+          <div className="flex-1 overflow-y-auto px-4 sm:px-8 py-5 space-y-6 lg:border-r border-line">
 
-            {/* Description first: it is what people actually read. */}
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-gray-500">
-                    <path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/>
-                  </svg>
-                  Description
-                </label>
-                {editingField === 'description' ? (
-                  <div className="ml-auto flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => commitField('description')}
-                      disabled={savingField === 'description'}
-                      className="px-2.5 py-1 rounded-lg text-xs font-semibold text-white disabled:opacity-50"
-                      style={{ background: '#c73009' }}
-                    >
-                      {savingField === 'description' ? 'Saving…' : 'Save'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => cancelField('description')}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium text-gray-600 border border-gray-200"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => { setFieldMsg(''); setEditingField('description'); }}
-                    className="ml-auto text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors"
-                  >
-                    Edit
-                  </button>
-                )}
-              </div>
-
-              {editingField === 'description' ? (
-                <div onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); cancelField('description'); } }}>
-                  <RichTextEditor
-                    content={form.description}
-                    onChange={(html) => setForm({ ...form, description: html })}
-                    placeholder="Add a description..."
-                    minHeight={160}
-                  />
-                </div>
-              ) : ticket.description ? (
-                <RichTextView
-                  html={ticket.description}
-                  className="rounded-lg px-3 py-2.5 text-sm leading-relaxed border border-gray-100 bg-gray-50"
-                  style={{ color: '#374151', minHeight: '120px' }}
-                />
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setEditingField('description')}
-                  className="w-full text-left rounded-lg px-3 py-2.5 text-sm leading-relaxed border border-gray-100 bg-gray-50 hover:border-gray-300 transition-colors"
-                  style={{ color: '#6b7280', minHeight: '120px' }}
-                >
-                  No description yet — click to add one.
-                </button>
-              )}
-            </div>
-
-            {/* Metadata grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {/* Properties first, compact, as on a Notion page: the few that matter at a glance, with empty optional ones behind "Add field". The description follows. */}
+            <div className="flex flex-col gap-0.5 -mx-2">
               {[
                 {
                   label: 'Assignee',
@@ -823,7 +757,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                       )}
                     </div>
                   ) : (
-                    <p className="mt-1.5 text-sm" style={{ color: '#c73009' }}>
+                    <p className="mt-1.5 text-sm" style={{ color: '#C2410C' }}>
                       Not set — choose one
                     </p>
                   ),
@@ -872,7 +806,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         onClick={openTicketPrd}
                         disabled={prdLoading}
                         className="mt-1.5 text-xs font-semibold px-2.5 py-1.5 min-h-[32px] rounded-lg border bg-white hover:bg-gray-50 disabled:opacity-50 transition-colors"
-                        style={{ color: '#c73009', borderColor: '#fbd5c8' }}
+                        style={{ color: '#C2410C', borderColor: '#fbd5c8' }}
                       >
                         {prdLoading ? 'Opening…' : 'Open PRD'}
                       </button>
@@ -904,7 +838,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     <div className="mt-1.5">
                       <span
                         className="inline-flex text-xs font-semibold px-2.5 py-1 rounded-full"
-                        style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}
+                        style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}
                       >
                         {ticket.status}
                       </span>
@@ -1121,7 +1055,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         type="button"
                         onClick={() => setViewingFile(f)}
                         className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all duration-150 max-w-full"
-                        style={{ color: '#c73009', background: '#fff7f5', borderColor: '#fbd5c8' }}
+                        style={{ color: '#C2410C', background: '#FFF4ED', borderColor: '#fbd5c8' }}
                         title="Open product doc"
                       >
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1176,11 +1110,11 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                   const canEdit = Boolean(editEl) && Boolean(name);
 
                   return (
-                    <div key={label} className="rounded-lg p-3 bg-gray-50 border border-gray-100">
-                      <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-0.5">
-                        <span className="text-gray-500">{icon}</span>
+                    <div key={label} className="grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-start gap-x-3 rounded-md px-2 py-1 hover:bg-canvas transition-colors">
+                      <label className="flex items-center gap-2 text-sm text-muted sm:pt-1.5">
+                        <span className="text-muted">{icon}</span>
                         {label}
-                        {savingField === name && <span className="ml-auto text-xs font-normal normal-case text-gray-500">Saving…</span>}
+                        {savingField === name && <span className="ml-auto sm:ml-0 text-xs text-muted">Saving…</span>}
                       </label>
 
                       {isEditing ? (
@@ -1256,10 +1190,76 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
             )}
 
 
+            {/* Description: what people actually read. */}
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <label className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-gray-500">
+                    <path d="M14 17H4v2h10v-2zm6-8H4v2h16V9zM4 15h16v-2H4v2zM4 5v2h16V5H4z"/>
+                  </svg>
+                  Description
+                </label>
+                {editingField === 'description' ? (
+                  <div className="ml-auto flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => commitField('description')}
+                      disabled={savingField === 'description'}
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold text-white disabled:opacity-50"
+                      style={{ background: '#C2410C' }}
+                    >
+                      {savingField === 'description' ? 'Saving…' : 'Save'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => cancelField('description')}
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium text-gray-600 border border-gray-200"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => { setFieldMsg(''); setEditingField('description'); }}
+                    className="ml-auto text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors"
+                  >
+                    Edit
+                  </button>
+                )}
+              </div>
+
+              {editingField === 'description' ? (
+                <div onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); cancelField('description'); } }}>
+                  <RichTextEditor
+                    content={form.description}
+                    onChange={(html) => setForm({ ...form, description: html })}
+                    placeholder="Add a description..."
+                    minHeight={160}
+                  />
+                </div>
+              ) : ticket.description ? (
+                <RichTextView
+                  html={ticket.description}
+                  className="rounded-lg px-3 py-2.5 text-sm leading-relaxed border border-gray-100 bg-gray-50"
+                  style={{ color: '#374151', minHeight: '120px' }}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setEditingField('description')}
+                  className="w-full text-left rounded-lg px-3 py-2.5 text-sm leading-relaxed border border-gray-100 bg-gray-50 hover:border-gray-300 transition-colors"
+                  style={{ color: '#6b7280', minHeight: '120px' }}
+                >
+                  No description yet — click to add one.
+                </button>
+              )}
+            </div>
+
             {/* Sprint History */}
             {ticket.sprintId && (
               <div>
-                <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                <label className="flex items-center gap-1.5 text-sm font-semibold text-ink mb-2">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2">
                     <polyline points="12 8 12 12 14 14"/>
                     <path d="M3.05 11a9 9 0 1 0 .5-2.67"/>
@@ -1286,7 +1286,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
             {/* Dependencies */}
             <div>
               <div className="flex items-center justify-between mb-2.5">
-                <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <label className="flex items-center gap-1.5 text-sm font-semibold text-ink">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2">
                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
@@ -1301,9 +1301,9 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     else { setDepSearch(''); setDepResults([]); }
                   }}
                   className="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all duration-150"
-                  style={{ color: '#c73009', borderColor: '#e8390e', background: 'white' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#c73009'; e.currentTarget.style.color = 'white'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#c73009'; }}
+                  style={{ color: '#C2410C', borderColor: '#C2410C', background: 'white' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = '#C2410C'; e.currentTarget.style.color = 'white'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#C2410C'; }}
                 >
                   + Add
                 </button>
@@ -1377,14 +1377,14 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
 
           {/* Right: comments */}
           <div className="lg:w-72 lg:flex-shrink-0 flex flex-col px-4 sm:px-5 py-5 border-t lg:border-t-0 border-gray-100">
-            <label className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+            <label className="flex items-center gap-1.5 text-sm font-semibold text-ink mb-4">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>
               Comments
               <span
                 className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold"
-                style={{ background: '#fff7f5', color: '#c73009' }}
+                style={{ background: '#FFF4ED', color: '#C2410C' }}
               >
                 {(ticket.comments || []).length}
               </span>
@@ -1468,8 +1468,8 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         outline: 'none',
                       }}
                       onFocus={(e) => {
-                        e.currentTarget.style.borderColor = '#e8390e';
-                        e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+                        e.currentTarget.style.borderColor = '#C2410C';
+                        e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
                       }}
                       onBlur={(e) => {
                         e.currentTarget.style.borderColor = '#e5e7eb';
@@ -1535,9 +1535,9 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     type="submit"
                     disabled={submittingComment || (!comment.trim() && commentImages.length === 0)}
                     className="self-end px-4 py-1.5 rounded-lg text-xs font-bold text-white transition-all duration-150 disabled:opacity-40"
-                    style={{ background: '#c73009' }}
-                    onMouseEnter={(e) => { if (!submittingComment && (comment.trim() || commentImages.length > 0)) e.currentTarget.style.background = '#c73009'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = '#c73009'; }}
+                    style={{ background: '#C2410C' }}
+                    onMouseEnter={(e) => { if (!submittingComment && (comment.trim() || commentImages.length > 0)) e.currentTarget.style.background = '#C2410C'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.background = '#C2410C'; }}
                   >
                     {submittingComment ? 'Posting...' : 'Post'}
                   </button>

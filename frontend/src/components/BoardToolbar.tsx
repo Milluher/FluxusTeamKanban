@@ -37,9 +37,9 @@ const PRIORITY_CONFIG: Record<string, { label: string; color: string; bg: string
 };
 
 const selectStyle = (active: boolean) => ({
-  border: active ? '1px solid #e8390e' : '1px solid #e5e7eb',
-  background: active ? '#fff7f5' : 'white',
-  color: active ? '#c73009' : '#6b7280',
+  border: active ? '1px solid #C2410C' : '1px solid #e5e7eb',
+  background: active ? '#FFF4ED' : 'white',
+  color: active ? '#C2410C' : '#6b7280',
 });
 
 // The one toolbar both board types use. Kanban boards used to put Mine/All at the
@@ -85,7 +85,7 @@ export default function BoardToolbar({
           onClick={() => onMineChange(true)}
           aria-pressed={mine}
           className="px-3 py-1 transition-all"
-          style={{ background: mine ? '#1a1f3c' : 'white', color: mine ? 'white' : '#6b7280' }}
+          style={{ background: mine ? '#37352F' : 'white', color: mine ? 'white' : '#6b7280' }}
         >
           Mine &middot; {counts.mine}
         </button>
@@ -93,7 +93,7 @@ export default function BoardToolbar({
           onClick={() => onMineChange(false)}
           aria-pressed={!mine}
           className="px-3 py-1 transition-all"
-          style={{ background: !mine ? '#1a1f3c' : 'white', color: !mine ? 'white' : '#6b7280' }}
+          style={{ background: !mine ? '#37352F' : 'white', color: !mine ? 'white' : '#6b7280' }}
         >
           All &middot; {counts.all}
         </button>
@@ -152,7 +152,7 @@ export default function BoardToolbar({
         <button
           onClick={onClearFilters}
           className="flex-shrink-0 flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all duration-150"
-          style={{ color: '#c73009', background: '#fff7f5', border: '1px solid #fbd5c8' }}
+          style={{ color: '#C2410C', background: '#FFF4ED', border: '1px solid #fbd5c8' }}
         >
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -170,9 +170,9 @@ export default function BoardToolbar({
       <button
         onClick={onNewTicket}
         className="order-first sm:order-none sm:ml-auto flex-shrink-0 flex items-center gap-1.5 text-xs font-bold text-white px-3 py-1.5 min-h-[32px] rounded-lg transition-all duration-150"
-        style={{ background: '#c73009' }}
-        onMouseEnter={(e) => { e.currentTarget.style.background = '#a82607'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.background = '#c73009'; }}
+        style={{ background: '#C2410C' }}
+        onMouseEnter={(e) => { e.currentTarget.style.background = '#9A3412'; }}
+        onMouseLeave={(e) => { e.currentTarget.style.background = '#C2410C'; }}
       >
         <span className="text-sm leading-none font-bold">+</span>
         New ticket

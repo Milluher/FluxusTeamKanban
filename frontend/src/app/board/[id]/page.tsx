@@ -38,6 +38,28 @@ import BoardToolbar from '@/components/BoardToolbar';
 import Avatar from '@/components/Avatar';
 import LastLogin from '@/components/LastLogin';
 
+type BoardTab = 'board' | 'backlog' | 'sprints' | 'overview';
+const BOARD_TABS: { key: BoardTab; label: string }[] = [
+  { key: 'board', label: 'Board' },
+  { key: 'backlog', label: 'Backlog' },
+  { key: 'sprints', label: 'Sprints' },
+  { key: 'overview', label: 'Overview' },
+];
+
+/**
+ * The sprint a board opens on: the one in progress if there is one, otherwise
+ * the most recent one not yet completed. Null when every sprint is closed or
+ * there are none, and the board says so instead of guessing.
+ */
+function currentSprint(list: Sprint[]): Sprint | null {
+  const active = list.find((s) => s.status === 'active');
+  if (active) return active;
+  const open = list
+    .filter((s) => (s.status ?? 'backlog') !== 'completed')
+    .sort((a, b) => (b.startDate ?? b.createdAt).localeCompare(a.startDate ?? a.createdAt));
+  return open[0] ?? null;
+}
+
 export default function BoardPage() {
   const params = useParams();
   const boardId = params.id as string;
@@ -83,6 +105,30 @@ export default function BoardPage() {
   const [filterEpic, setFilterEpic] = useState('');
   const [filterFlow, setFilterFlow] = useState('');
   const [search, setSearch] = useState('');
+
+  // The board is four views, one at a time, rather than one long page: the
+  // sprint board (what most visits are for), the backlog, the sprint list and
+  // the project overview. Kept in the address as ?tab= so a link or a reload
+  // lands on the same one.
+  const [tab, setTab] = useState<BoardTab>(() => {
+    if (typeof window === 'undefined') return 'board';
+    const q = new URLSearchParams(window.location.search).get('tab');
+    return (BOARD_TABS.some((t) => t.key === q) ? q : 'board') as BoardTab;
+  });
+  const chooseTab = (next: BoardTab) => {
+    setTab(next);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (next === 'board') url.searchParams.delete('tab');
+      else url.searchParams.set('tab', next);
+      window.history.replaceState(null, '', url.toString());
+    }
+  };
+  // Opening a sprint, from wherever, shows its board.
+  const openSprint = (sprint: Sprint) => {
+    setActiveSprint(sprint);
+    chooseTab('board');
+  };
 
   useInactivityTimeout();
   // Keep boardRef always pointing at latest board so drag handlers can read current state
@@ -247,6 +293,7 @@ export default function BoardPage() {
       ]);
       setBoard(data);
       setSprints(sprintData);
+      setActiveSprint((open) => open ?? currentSprint(sprintData));
       const ids = new Set<string>(
         notifs
           .filter((n: any) => n.type === 'comment_mention' && n.ticketId)
@@ -514,7 +561,7 @@ export default function BoardPage() {
       <div className="flex flex-col items-center gap-3">
         <div
           className="w-8 h-8 rounded-lg animate-pulse"
-          style={{ background: '#1a1f3c' }}
+          style={{ background: '#37352F' }}
         />
         <p className="text-sm text-gray-500">Loading board...</p>
       </div>
@@ -646,7 +693,7 @@ export default function BoardPage() {
         <button
           onClick={showEverything}
           className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all duration-150"
-          style={{ color: '#c73009', background: '#fff7f5', border: '1px solid #fbd5c8' }}
+          style={{ color: '#C2410C', background: '#FFF4ED', border: '1px solid #fbd5c8' }}
         >
           Show all
         </button>
@@ -654,15 +701,15 @@ export default function BoardPage() {
     ) : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f0f2f5]">
+    <div className="min-h-screen flex flex-col bg-white">
       {/* Shared global header; the board name and board-only controls are passed in. */}
       <AppHeader
         user={currentUser}
         boardId={boardId}
         breadcrumb={
-          <h1 className="font-semibold text-sm truncate max-w-[160px] sm:max-w-none" style={{ color: '#1a1f3c' }}>
+          <span className="font-medium text-sm text-ink truncate max-w-[160px] sm:max-w-none block">
             {board.name}
-          </h1>
+          </span>
         }
         menuExtras={
           <>
@@ -685,7 +732,7 @@ export default function BoardPage() {
                 role="menuitem"
                 onClick={() => setShowInviteModal(true)}
                 className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-left hover:bg-gray-50 transition-colors"
-                style={{ color: '#c73009' }}
+                style={{ color: '#C2410C' }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="flex-shrink-0" aria-hidden="true">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -771,17 +818,17 @@ export default function BoardPage() {
                 onClick={() => setShowInviteModal(true)}
                 className="hidden sm:flex items-center justify-center gap-1.5 text-sm font-semibold px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-lg border transition-all duration-150"
                 style={{
-                  color: '#c73009',
-                  borderColor: '#e8390e',
+                  color: '#C2410C',
+                  borderColor: '#C2410C',
                   background: 'white',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#c73009';
+                  e.currentTarget.style.background = '#C2410C';
                   e.currentTarget.style.color = 'white';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'white';
-                  e.currentTarget.style.color = '#c73009';
+                  e.currentTarget.style.color = '#C2410C';
                 }}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -797,77 +844,118 @@ export default function BoardPage() {
         }
       />
 
-      {/* Sprint ticket view banner */}
-      {activeSprint && (
-        <div
-          className="flex-shrink-0 flex items-center gap-3 px-4 sm:px-6 py-2.5 border-b border-gray-200"
-          style={{ background: '#1a1f3c' }}
-        >
-          <button
-            onClick={() => setActiveSprint(null)}
-            className="flex items-center gap-1.5 text-sm font-medium transition-colors"
-            style={{ color: 'rgba(255,255,255,0.7)' }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = 'white'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,0.7)'; }}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M19 12H5M12 5l-7 7 7 7"/>
-            </svg>
-            <span className="hidden sm:inline">Sprints</span>
-          </button>
-          <span style={{ color: 'rgba(255,255,255,0.3)' }}>/</span>
-          <span className="font-semibold text-sm text-white truncate">{activeSprint.title}</span>
-          {(() => {
-            const dates = formatSprintDates(activeSprint.startDate, activeSprint.endDate);
-            if (dates) {
-              return (
-                <span className="text-xs hidden sm:inline" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                  {dates}
-                </span>
-              );
-            }
-            // No dates is a gap to fill, not a display bug — offer the fix to
-            // whoever can act on it. Editing dates is admin-only.
-            return isAdmin ? (
+      {/* The board's own heading and its four views. */}
+      <div className="px-4 sm:px-6 pt-5 flex-shrink-0">
+        <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight leading-tight text-ink">{board.name}</h1>
+        <p className="text-sm text-muted mt-1">
+          {board.members.length} {board.members.length === 1 ? 'member' : 'members'} · {sprints.length} {sprints.length === 1 ? 'sprint' : 'sprints'}
+        </p>
+        <nav aria-label="Board sections" className="mt-4 flex gap-1 border-b border-line overflow-x-auto no-scrollbar">
+          {BOARD_TABS.map((t) => {
+            const selected = tab === t.key;
+            const count = t.key === 'backlog' ? backlogTickets.length : null;
+            return (
               <button
-                onClick={() => openDateEditor(activeSprint)}
-                className="text-xs font-medium hidden sm:inline underline decoration-dotted underline-offset-2"
-                style={{ color: 'rgba(255,255,255,0.75)' }}
+                key={t.key}
+                type="button"
+                onClick={() => {
+                  chooseTab(t.key);
+                  if (t.key === 'board' && !activeSprint) setActiveSprint(currentSprint(sprints));
+                }}
+                aria-current={selected ? 'page' : undefined}
+                className={`-mb-px flex items-center gap-1.5 px-2.5 min-h-[40px] text-sm whitespace-nowrap border-b-2 transition-colors ${
+                  selected ? 'border-ink text-ink font-semibold' : 'border-transparent text-muted hover:text-ink'
+                }`}
               >
+                {t.label}
+                {count !== null && count > 0 && (
+                  <span className="text-xs font-medium bg-canvas text-muted rounded px-1.5 py-0.5">{count}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* Which sprint this board is, and whether it needs attention. */}
+      {tab === 'board' && activeSprint && (() => {
+        const dates = formatSprintDates(activeSprint.startDate, activeSprint.endDate);
+        const status = activeSprint.status ?? 'backlog';
+        const endedDays = activeSprint.endDate && status !== 'completed'
+          ? Math.floor((Date.now() - new Date(activeSprint.endDate).getTime()) / 86_400_000)
+          : -1;
+        const overdue = endedDays >= 1;
+        return (
+          <div
+            className={`mx-4 sm:mx-6 mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border px-3.5 py-2.5 flex-shrink-0 ${
+              overdue ? 'bg-[#FCF6EC] border-[#F3E3C7]' : 'bg-canvas border-line'
+            }`}
+          >
+            <button
+              onClick={() => chooseTab('sprints')}
+              className="flex items-center gap-1 text-sm text-muted hover:text-ink transition-colors"
+              aria-label="All sprints"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M19 12H5M12 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <span className="font-semibold text-[15px] text-ink truncate">{activeSprint.title}</span>
+            {dates ? (
+              <span className="text-sm text-muted">{dates}</span>
+            ) : isAdmin ? (
+              <button onClick={() => openDateEditor(activeSprint)} className="text-sm text-muted underline decoration-dotted underline-offset-2">
                 Set dates
               </button>
             ) : (
-              <span className="text-xs hidden sm:inline" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                No dates set
+              <span className="text-sm text-muted">No dates set</span>
+            )}
+            {status === 'completed' && <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[#E7F3EE] text-[#25694B]">Completed</span>}
+            {overdue && (
+              <span className="text-sm text-[#8A5A12]">
+                Ended {endedDays} {endedDays === 1 ? 'day' : 'days'} ago{isAdmin ? '. Complete it to close it out.' : '.'}
               </span>
-            );
-          })()}
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline" style={{ background: 'rgba(232,57,14,0.2)', color: '#fdba74' }}>
-              {activeSprint._count.tickets} tickets
-            </span>
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline" style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
-              {activeSprint._count.members} members
-            </span>
+            )}
+            <div className="ml-auto flex items-center gap-2">
+              <span className="text-xs text-muted hidden sm:inline">
+                {activeSprint._count.tickets} tickets · {activeSprint._count.members} members
+              </span>
+              {isAdmin && status === 'backlog' && !overdue && (
+                <button
+                  onClick={() => moveSprint(activeSprint.id, 'active')}
+                  className="h-8 px-3 rounded-md text-[13px] font-medium bg-white border border-line text-ink hover:bg-hover transition-colors"
+                >
+                  Start sprint
+                </button>
+              )}
+              {isAdmin && status !== 'completed' && (status === 'active' || overdue) && (
+                <button
+                  onClick={() => moveSprint(activeSprint.id, 'completed')}
+                  className="h-8 px-3 rounded-md text-[13px] font-medium bg-ink text-white hover:bg-black transition-colors"
+                >
+                  Complete sprint
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* The filter bar belongs to the sprint board: it filters columns of
           tickets, which is the only place there are any. The backlog has its own
           search, since "Mine" means nothing in a list where nothing is assigned. */}
-      {activeSprint && toolbar}
+      {tab === 'board' && activeSprint && toolbar}
 
-      {/* Project overview and project files, above the backlog and the sprints.
-          Hidden once a sprint is opened so the sprint board takes the full page. */}
-      {!activeSprint && <BoardInfo boardId={boardId} isAdmin={isAdmin} currentUser={currentUser} members={board.members} />}
+      {/* Project overview and project files. */}
+      {tab === 'overview' && <BoardInfo boardId={boardId} isAdmin={isAdmin} currentUser={currentUser} members={board.members} />}
 
       {/* Main content: the board's own page — backlog, then sprints — or the
           ticket board of whichever sprint has been opened. */}
-      {!activeSprint ? (
+      {tab === 'overview' ? null : tab !== 'board' ? (
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-6 pb-8">
           {/* The backlog comes first: it is where every ticket starts, and
               scheduling out of it is the decision the sprints below record. */}
+          {tab === 'backlog' && (
           <BacklogSection
             tickets={backlogTickets}
             sprints={sprints}
@@ -876,20 +964,23 @@ export default function BoardPage() {
             onNewTicket={() => openCreateTicket(board.columns[0]?.id ?? '')}
             onSchedule={scheduleTicket}
           />
+          )}
+
+          {tab === 'sprints' && (<>
 
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold" style={{ color: '#1a1f3c' }}>Sprints</h2>
+              <h2 className="text-xl font-bold" style={{ color: '#37352F' }}>Sprints</h2>
               <p className="text-sm text-gray-600 mt-0.5">{board.name}</p>
             </div>
             {isAdmin && (
               <button
                 onClick={() => setShowCreateSprint((p) => !p)}
                 className="flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-lg border transition-all duration-150"
-                style={{ color: '#c73009', borderColor: '#e8390e', background: 'white' }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#c73009'; e.currentTarget.style.color = 'white'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#c73009'; }}
+                style={{ color: '#C2410C', borderColor: '#C2410C', background: 'white' }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#C2410C'; e.currentTarget.style.color = 'white'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#C2410C'; }}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -905,7 +996,7 @@ export default function BoardPage() {
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-                style={{ background: '#f0f2f5', border: '1px solid #e5e7eb' }}
+                style={{ background: '#F7F7F5', border: '1px solid #e5e7eb' }}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -954,7 +1045,7 @@ export default function BoardPage() {
                         {colSprints.map((sprint) => (
                           <div
                             key={sprint.id}
-                            onClick={() => { setActiveSprint(sprint); }}
+                            onClick={() => openSprint(sprint)}
                             className="relative bg-white rounded-xl border border-gray-200 p-4 cursor-pointer transition-all duration-150 hover:shadow-md hover:border-gray-300 group"
                           >
                             {/* Admin actions — edit dates + delete */}
@@ -992,10 +1083,10 @@ export default function BoardPage() {
                             )}
 
                             {/* Title */}
-                            <h3 className="text-sm font-bold pr-7 mb-1" style={{ color: '#1a1f3c' }}>
+                            <h3 className="text-sm font-bold pr-7 mb-1" style={{ color: '#37352F' }}>
                               <button
                                 type="button"
-                                onClick={(e) => { e.stopPropagation(); setActiveSprint(sprint); }}
+                                onClick={(e) => { e.stopPropagation(); openSprint(sprint); }}
                                 className="text-left rounded outline-none hover:underline focus-visible:underline"
                               >
                                 {sprint.title}
@@ -1027,7 +1118,7 @@ export default function BoardPage() {
                             <div className="flex items-center gap-2 mb-3">
                               <span
                                 className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full"
-                                style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}
+                                style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}
                               >
                                 {sprint._count.tickets} {sprint._count.tickets === 1 ? 'ticket' : 'tickets'}
                               </span>
@@ -1106,6 +1197,20 @@ export default function BoardPage() {
               );
             })()
           )}
+          </>)}
+        </div>
+      ) : !activeSprint ? (
+        <div className="flex-1 flex flex-col items-center justify-center text-center px-6 py-20">
+          <p className="text-[15px] font-semibold text-ink">No sprint to show yet</p>
+          <p className="text-sm text-muted mt-1 max-w-sm">
+            {isAdmin ? 'Create a sprint, then schedule tickets from the backlog into it.' : 'An admin needs to create a sprint for this board.'}
+          </p>
+          <button
+            onClick={() => chooseTab('sprints')}
+            className="mt-4 h-9 px-4 rounded-md text-sm font-semibold text-white bg-accent hover:bg-accent-hover transition-colors"
+          >
+            Go to sprints
+          </button>
         </div>
       ) : (
         /* The ticket board of one sprint */
@@ -1196,7 +1301,7 @@ export default function BoardPage() {
         <div className="fixed inset-0 bg-black/40 flex items-end sm:items-center justify-center z-50" onClick={() => setEditDatesSprintId(null)}>
           <div className="bg-white w-full sm:max-w-sm rounded-t-2xl sm:rounded-xl shadow-xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>Edit Sprint Dates</h3>
+              <h3 className="font-semibold text-base" style={{ color: '#37352F' }}>Edit Sprint Dates</h3>
               <button onClick={() => setEditDatesSprintId(null)} aria-label="Close edit sprint dates" className="text-gray-500 text-xl w-8 h-8 flex items-center justify-center">×</button>
             </div>
             <form onSubmit={updateSprintDates} className="space-y-4">
@@ -1209,7 +1314,7 @@ export default function BoardPage() {
                     onChange={(e) => setEditDatesForm({ ...editDatesForm, startDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1221,7 +1326,7 @@ export default function BoardPage() {
                     onChange={(e) => setEditDatesForm({ ...editDatesForm, endDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1232,7 +1337,7 @@ export default function BoardPage() {
                   type="submit"
                   disabled={updatingDates}
                   className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-                  style={{ background: '#c73009' }}
+                  style={{ background: '#C2410C' }}
                 >
                   {updatingDates ? 'Saving...' : 'Save Dates'}
                 </button>
@@ -1247,7 +1352,7 @@ export default function BoardPage() {
         <div className="fixed inset-0 bg-black/40 flex items-end sm:items-center justify-center z-50" onClick={() => { setShowCreateSprint(false); setSprintForm({ title: '', startDate: '', endDate: '' }); }}>
           <div className="bg-white w-full sm:max-w-sm rounded-t-2xl sm:rounded-xl shadow-xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>New Sprint</h3>
+              <h3 className="font-semibold text-base" style={{ color: '#37352F' }}>New Sprint</h3>
               <button onClick={() => { setShowCreateSprint(false); setSprintForm({ title: '', startDate: '', endDate: '' }); }} aria-label="Close new sprint dialog" className="text-gray-500 text-xl w-8 h-8 flex items-center justify-center">×</button>
             </div>
             <form onSubmit={createSprint} className="space-y-4">
@@ -1261,7 +1366,7 @@ export default function BoardPage() {
                   placeholder="e.g. Sprint 1"
                   className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                   style={{ color: '#111827' }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                   onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 />
               </div>
@@ -1274,7 +1379,7 @@ export default function BoardPage() {
                     onChange={(e) => setSprintForm({ ...sprintForm, startDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1286,7 +1391,7 @@ export default function BoardPage() {
                     onChange={(e) => setSprintForm({ ...sprintForm, endDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1297,7 +1402,7 @@ export default function BoardPage() {
                   type="submit"
                   disabled={creatingSprintLoading || !sprintForm.title}
                   className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-                  style={{ background: '#c73009' }}
+                  style={{ background: '#C2410C' }}
                 >
                   {creatingSprintLoading ? 'Creating...' : 'Create Sprint'}
                 </button>

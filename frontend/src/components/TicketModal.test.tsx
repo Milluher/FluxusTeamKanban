@@ -350,13 +350,16 @@ describe('TicketModal', () => {
     unmount();
   });
 
-  it('puts the description before the metadata grid', async () => {
+  // The redesign reads like a Notion page: a short property list under the
+  // title, then the description. The empty optional properties stay hidden, so
+  // the list stays short enough that the description is still in view.
+  it('puts the compact property list before the description', async () => {
     const { container, unmount } = await open();
     const labels = Array.from(container.querySelectorAll('label')).map((l) => l.textContent?.trim());
     const description = labels.findIndex((l) => l?.includes('Description'));
     const assignee = labels.findIndex((l) => l?.includes('Assignee'));
     expect(description).toBeGreaterThanOrEqual(0);
-    expect(description).toBeLessThan(assignee);
+    expect(assignee).toBeLessThan(description);
     unmount();
   });
 

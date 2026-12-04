@@ -40,16 +40,19 @@ describe('AppHeader', () => {
     });
 
     expect(seen[0]).toEqual(seen[1]);
-    // jsdom applies no media queries, so both the wide-screen row and the
-    // phone menu's button are in the tree. Order is what matters here.
+    // jsdom applies no media queries, so both the wide-screen sidebar and the
+    // phone top bar are in the tree: the sidebar first, then the bar. Order is
+    // what matters here.
     expect(seen[0]).toEqual([
       'FluxusTeam home',
+      'Home',
       'Personas',
       'Initiatives',
       'Riverly Dictionary',
       'Changelog',
-      'Boards',
       'Admin',
+      'Account menu for Femi A',
+      'FluxusTeam home',
       'Notifications, no unread',
       'Account menu for Femi A',
       'More',
@@ -110,7 +113,7 @@ describe('AppHeader', () => {
     const { container, unmount } = renderToDom(<AppHeader user={admin} current="boards" />);
     const current = Array.from(container.querySelectorAll('[aria-current="page"]'));
     expect(current).toHaveLength(1);
-    expect(current[0].textContent).toBe('Boards');
+    expect(current[0].textContent).toBe('Home');
     unmount();
   });
 
@@ -120,11 +123,13 @@ describe('AppHeader', () => {
     expect(names).not.toContain('Admin');
     expect(names).toEqual([
       'FluxusTeam home',
+      'Home',
       'Personas',
       'Initiatives',
       'Riverly Dictionary',
       'Changelog',
-      'Boards',
+      'Account menu for Alice Doe',
+      'FluxusTeam home',
       'Notifications, no unread',
       'Account menu for Alice Doe',
       'More',
@@ -241,7 +246,8 @@ describe('AppHeader', () => {
     );
     expect(container.querySelector('h1')?.textContent).toBe('Product Roadmap');
     const names = controls(container);
-    expect(names.indexOf('Invite')).toBeLessThan(names.indexOf('Personas'));
+    // Within the top bar: the page's own controls come before the global ones.
+    expect(names.indexOf('Invite')).toBeLessThan(names.indexOf('Notifications, no unread'));
     expect(container.querySelectorAll('[aria-current="page"]')).toHaveLength(0);
     unmount();
   });

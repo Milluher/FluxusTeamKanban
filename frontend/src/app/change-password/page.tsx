@@ -61,18 +61,18 @@ export default function ForceChangePasswordPage() {
           {/* Logo */}
           <div className="flex items-center justify-center gap-2.5 mb-6">
             <Image src="/logo.png" width={36} height={36} alt="Fluxus" className="rounded-lg" />
-            <span className="text-lg font-bold tracking-tight" style={{ color: '#1a1f3c' }}>FluxusTeam</span>
+            <span className="text-lg font-bold tracking-tight" style={{ color: '#37352F' }}>FluxusTeam</span>
           </div>
 
           {/* Heading */}
           <div className="mb-6 text-center">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3" style={{ background: '#fff7f5' }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3" style={{ background: '#FFF4ED' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
               </svg>
             </div>
-            <h1 className="text-base font-bold" style={{ color: '#1a1f3c' }}>Set a new password</h1>
+            <h1 className="text-base font-bold" style={{ color: '#37352F' }}>Set a new password</h1>
             <p className="text-sm text-gray-500 mt-1">Your password was reset by an admin. Please set a new one to continue.</p>
           </div>
 
@@ -84,7 +84,7 @@ export default function ForceChangePasswordPage() {
                 value={form.currentPassword}
                 onChange={(e) => setForm({ ...form, currentPassword: e.target.value })}
                 className={inputBase}
-                onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                 onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 placeholder="Enter the password from admin"
                 required
@@ -98,7 +98,7 @@ export default function ForceChangePasswordPage() {
                 value={form.newPassword}
                 onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
                 className={inputBase}
-                onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                 onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 placeholder="At least 6 characters"
                 required
@@ -113,7 +113,7 @@ export default function ForceChangePasswordPage() {
                 value={form.confirmPassword}
                 onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
                 className={inputBase}
-                onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                 onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 placeholder="Repeat new password"
                 required
@@ -130,9 +130,9 @@ export default function ForceChangePasswordPage() {
               type="submit"
               disabled={loading}
               className="w-full py-3 sm:py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all duration-150 mt-1"
-              style={{ background: loading ? '#f0a08a' : '#c73009', opacity: loading ? 0.8 : 1 }}
-              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
-              onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
+              style={{ background: loading ? '#f0a08a' : '#C2410C', opacity: loading ? 0.8 : 1 }}
+              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
+              onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
             >
               {loading ? 'Saving...' : 'Set new password'}
             </button>

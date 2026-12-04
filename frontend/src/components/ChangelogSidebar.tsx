@@ -16,7 +16,7 @@ interface Props {
   onClose: () => void;
 }
 
-const NAVY = '#1a1f3c';
+const NAVY = '#37352F';
 
 const KIND_STYLE: Record<ChangelogItemKind, { label: string; color: string; bg: string }> = {
   added: { label: 'Added', color: '#0f7b46', bg: '#e8f6ee' },
@@ -222,7 +222,7 @@ export default function ChangelogSidebar({ user, boardId, onClose }: Props) {
                         {!boardId && (
                           <span
                             className="px-2 py-0.5 rounded-md font-medium"
-                            style={{ background: '#f0f2f5', color: '#4b5563' }}
+                            style={{ background: '#F7F7F5', color: '#4b5563' }}
                           >
                             {entry.board?.name ?? 'Unknown project'}
                           </span>

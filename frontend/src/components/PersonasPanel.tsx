@@ -28,8 +28,8 @@ const inputStyle: React.CSSProperties = {
 
 const inputFocus = {
   onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    e.currentTarget.style.borderColor = '#e8390e';
-    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+    e.currentTarget.style.borderColor = '#C2410C';
+    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
   },
   onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     e.currentTarget.style.borderColor = '#e5e7eb';
@@ -221,7 +221,7 @@ export default function PersonasPanel({ user, boardId, onClose }: Props) {
           type="submit"
           disabled={saving || !draft.name.trim() || (editing === 'new' && !targetBoardId)}
           className="flex-1 py-2 min-h-[40px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-          style={{ background: '#c73009' }}
+          style={{ background: '#C2410C' }}
         >
           {saving ? 'Saving…' : editing === 'new' ? 'Add persona' : 'Save changes'}
         </button>
@@ -236,7 +236,7 @@ export default function PersonasPanel({ user, boardId, onClose }: Props) {
       style={{ boxShadow: '-8px 0 24px rgba(0,0,0,0.06)' }}
     >
       <div className="px-4 py-3 border-b border-gray-200 flex items-center gap-2 flex-shrink-0">
-        <h2 className="font-bold text-base min-w-0 truncate" style={{ color: '#1a1f3c' }}>
+        <h2 className="font-bold text-base min-w-0 truncate" style={{ color: '#37352F' }}>
           Personas
         </h2>
         {!boardId && (
@@ -316,7 +316,7 @@ export default function PersonasPanel({ user, boardId, onClose }: Props) {
                       >
                         <path d="M9 18l6-6-6-6" />
                       </svg>
-                      <span className="text-sm font-bold min-w-0 truncate" style={{ color: '#1a1f3c' }}>
+                      <span className="text-sm font-bold min-w-0 truncate" style={{ color: '#37352F' }}>
                         {persona.name}
                       </span>
                       {!boardId && persona.board && (

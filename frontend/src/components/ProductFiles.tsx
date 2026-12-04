@@ -12,10 +12,10 @@ interface Props {
   isAdmin: boolean;
 }
 
-const ACCENT = '#e8390e';
+const ACCENT = '#C2410C';
 // Brand red is 4.18:1 — below AA as text or behind white text.
-const ACCENT_TEXT = '#c73009';
-const NAVY = '#1a1f3c';
+const ACCENT_TEXT = '#C2410C';
+const NAVY = '#37352F';
 
 type ModalState =
   | { kind: 'add' }
@@ -262,7 +262,7 @@ export default function ProductFiles({ boardId, isAdmin, onCountChange }: Props)
                     placeholder="e.g. Product Requirements Doc"
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -275,7 +275,7 @@ export default function ProductFiles({ boardId, isAdmin, onCountChange }: Props)
                     placeholder="https://drive.google.com/file/d/…/view"
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                   <p className="text-xs text-gray-500 mt-1.5">Paste a shareable Google Drive link (set to “anyone with the link”) so it can open in the browser.</p>

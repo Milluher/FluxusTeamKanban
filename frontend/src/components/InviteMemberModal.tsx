@@ -88,7 +88,7 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
-          <h2 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>Add to Board</h2>
+          <h2 className="font-semibold text-base" style={{ color: '#37352F' }}>Add to Board</h2>
           <button onClick={onClose} aria-label="Close add to board dialog" className="text-gray-500 hover:text-gray-600 text-2xl leading-none w-8 h-8 flex items-center justify-center">×</button>
         </div>
 
@@ -102,11 +102,11 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
               key={key}
               onClick={() => setTab(key as 'add' | 'link')}
               className="flex-1 py-3 text-sm font-medium transition-colors relative"
-              style={{ color: tab === key ? '#c73009' : '#6b7280' }}
+              style={{ color: tab === key ? '#C2410C' : '#6b7280' }}
             >
               {label}
               {tab === key && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full" style={{ background: '#e8390e' }} />
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full" style={{ background: '#C2410C' }} />
               )}
             </button>
           ))}
@@ -124,7 +124,7 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search by name or email..."
                 className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-orange-400"
-                onFocus={e => e.currentTarget.style.borderColor = '#e8390e'}
+                onFocus={e => e.currentTarget.style.borderColor = '#C2410C'}
                 onBlur={e => e.currentTarget.style.borderColor = '#e5e7eb'}
               />
 
@@ -153,7 +153,7 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
                       onClick={() => addUser(user)}
                       disabled={adding === user.id}
                       className="flex-shrink-0 text-xs font-semibold px-3 py-1.5 min-h-[36px] rounded-lg text-white transition-colors disabled:opacity-50"
-                      style={{ background: '#c73009' }}
+                      style={{ background: '#C2410C' }}
                     >
                       {adding === user.id ? '...' : 'Add'}
                     </button>
@@ -192,7 +192,7 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
                   onClick={generateLink}
                   disabled={generating}
                   className="w-full py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-white disabled:opacity-50"
-                  style={{ background: '#c73009' }}
+                  style={{ background: '#C2410C' }}
                 >
                   {generating ? 'Generating...' : 'Generate Invite Link'}
                 </button>
@@ -207,7 +207,7 @@ export default function InviteMemberModal({ boardId, boardMemberIds, onClose, on
                     <button
                       onClick={copy}
                       className="px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold text-white flex-shrink-0"
-                      style={{ background: copied ? '#15803d' : '#c73009' }}
+                      style={{ background: copied ? '#15803d' : '#C2410C' }}
                     >
                       {copied ? 'Copied!' : 'Copy'}
                     </button>

@@ -78,7 +78,7 @@ export default function ChangelogEntryModal({ entry, boards, defaultBoardId, onC
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white rounded-t-xl">
-          <h3 className="text-base font-semibold" style={{ color: '#1a1f3c' }}>
+          <h3 className="text-base font-semibold" style={{ color: '#37352F' }}>
             {entry ? 'Edit entry' : 'New changelog entry'}
           </h3>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-600 transition-colors" aria-label="Close">
@@ -172,7 +172,7 @@ export default function ChangelogEntryModal({ entry, boards, defaultBoardId, onC
                 </div>
               ))}
             </div>
-            <button onClick={addItem} className="text-xs font-medium mt-2 transition-colors" style={{ color: '#c73009' }}>
+            <button onClick={addItem} className="text-xs font-medium mt-2 transition-colors" style={{ color: '#C2410C' }}>
               + Add change
             </button>
           </div>
@@ -200,7 +200,7 @@ export default function ChangelogEntryModal({ entry, boards, defaultBoardId, onC
             onClick={() => save(false)}
             disabled={saving || !boardId}
             className="text-sm px-4 py-2 rounded-lg font-semibold text-white disabled:opacity-50 transition-colors"
-            style={{ background: '#c73009' }}
+            style={{ background: '#C2410C' }}
           >
             {saving ? 'Saving…' : entry && !isDraft ? 'Save changes' : 'Publish'}
           </button>
