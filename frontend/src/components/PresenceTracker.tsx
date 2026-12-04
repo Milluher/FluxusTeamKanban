@@ -92,7 +92,7 @@ export default function PresenceTracker({ users, currentUserId }: Props) {
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium truncate" style={{ color: '#1a1f3c' }}>
+                <p className="text-sm font-medium truncate" style={{ color: '#37352F' }}>
                   {u.name}{u.id === currentUserId && <span className="text-gray-500 font-normal"> (you)</span>}
                 </p>
                 <p className="text-[11px] text-gray-500">

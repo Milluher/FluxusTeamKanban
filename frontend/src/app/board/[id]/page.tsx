@@ -514,7 +514,7 @@ export default function BoardPage() {
       <div className="flex flex-col items-center gap-3">
         <div
           className="w-8 h-8 rounded-lg animate-pulse"
-          style={{ background: '#1a1f3c' }}
+          style={{ background: '#37352F' }}
         />
         <p className="text-sm text-gray-500">Loading board...</p>
       </div>
@@ -646,7 +646,7 @@ export default function BoardPage() {
         <button
           onClick={showEverything}
           className="text-xs font-semibold px-2.5 py-1 rounded-lg transition-all duration-150"
-          style={{ color: '#c73009', background: '#fff7f5', border: '1px solid #fbd5c8' }}
+          style={{ color: '#C2410C', background: '#FFF4ED', border: '1px solid #fbd5c8' }}
         >
           Show all
         </button>
@@ -654,13 +654,13 @@ export default function BoardPage() {
     ) : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f0f2f5]">
+    <div className="min-h-screen flex flex-col bg-white">
       {/* Shared global header; the board name and board-only controls are passed in. */}
       <AppHeader
         user={currentUser}
         boardId={boardId}
         breadcrumb={
-          <h1 className="font-semibold text-sm truncate max-w-[160px] sm:max-w-none" style={{ color: '#1a1f3c' }}>
+          <h1 className="font-semibold text-sm truncate max-w-[160px] sm:max-w-none" style={{ color: '#37352F' }}>
             {board.name}
           </h1>
         }
@@ -685,7 +685,7 @@ export default function BoardPage() {
                 role="menuitem"
                 onClick={() => setShowInviteModal(true)}
                 className="w-full flex items-center gap-2.5 px-4 py-2.5 min-h-[44px] text-sm font-semibold text-left hover:bg-gray-50 transition-colors"
-                style={{ color: '#c73009' }}
+                style={{ color: '#C2410C' }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="flex-shrink-0" aria-hidden="true">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -771,17 +771,17 @@ export default function BoardPage() {
                 onClick={() => setShowInviteModal(true)}
                 className="hidden sm:flex items-center justify-center gap-1.5 text-sm font-semibold px-2.5 sm:px-3 py-1.5 min-h-[44px] rounded-lg border transition-all duration-150"
                 style={{
-                  color: '#c73009',
-                  borderColor: '#e8390e',
+                  color: '#C2410C',
+                  borderColor: '#C2410C',
                   background: 'white',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#c73009';
+                  e.currentTarget.style.background = '#C2410C';
                   e.currentTarget.style.color = 'white';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'white';
-                  e.currentTarget.style.color = '#c73009';
+                  e.currentTarget.style.color = '#C2410C';
                 }}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -801,7 +801,7 @@ export default function BoardPage() {
       {activeSprint && (
         <div
           className="flex-shrink-0 flex items-center gap-3 px-4 sm:px-6 py-2.5 border-b border-gray-200"
-          style={{ background: '#1a1f3c' }}
+          style={{ background: '#37352F' }}
         >
           <button
             onClick={() => setActiveSprint(null)}
@@ -843,7 +843,7 @@ export default function BoardPage() {
             );
           })()}
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline" style={{ background: 'rgba(232,57,14,0.2)', color: '#fdba74' }}>
+            <span className="text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline" style={{ background: 'rgba(194,65,12,0.2)', color: '#fdba74' }}>
               {activeSprint._count.tickets} tickets
             </span>
             <span className="text-xs font-medium px-2 py-0.5 rounded-full hidden sm:inline" style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' }}>
@@ -880,16 +880,16 @@ export default function BoardPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold" style={{ color: '#1a1f3c' }}>Sprints</h2>
+              <h2 className="text-xl font-bold" style={{ color: '#37352F' }}>Sprints</h2>
               <p className="text-sm text-gray-600 mt-0.5">{board.name}</p>
             </div>
             {isAdmin && (
               <button
                 onClick={() => setShowCreateSprint((p) => !p)}
                 className="flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-lg border transition-all duration-150"
-                style={{ color: '#c73009', borderColor: '#e8390e', background: 'white' }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#c73009'; e.currentTarget.style.color = 'white'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#c73009'; }}
+                style={{ color: '#C2410C', borderColor: '#C2410C', background: 'white' }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#C2410C'; e.currentTarget.style.color = 'white'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#C2410C'; }}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
@@ -905,7 +905,7 @@ export default function BoardPage() {
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <div
                 className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-                style={{ background: '#f0f2f5', border: '1px solid #e5e7eb' }}
+                style={{ background: '#F7F7F5', border: '1px solid #e5e7eb' }}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5">
                   <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -992,7 +992,7 @@ export default function BoardPage() {
                             )}
 
                             {/* Title */}
-                            <h3 className="text-sm font-bold pr-7 mb-1" style={{ color: '#1a1f3c' }}>
+                            <h3 className="text-sm font-bold pr-7 mb-1" style={{ color: '#37352F' }}>
                               <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); setActiveSprint(sprint); }}
@@ -1027,7 +1027,7 @@ export default function BoardPage() {
                             <div className="flex items-center gap-2 mb-3">
                               <span
                                 className="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full"
-                                style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}
+                                style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}
                               >
                                 {sprint._count.tickets} {sprint._count.tickets === 1 ? 'ticket' : 'tickets'}
                               </span>
@@ -1196,7 +1196,7 @@ export default function BoardPage() {
         <div className="fixed inset-0 bg-black/40 flex items-end sm:items-center justify-center z-50" onClick={() => setEditDatesSprintId(null)}>
           <div className="bg-white w-full sm:max-w-sm rounded-t-2xl sm:rounded-xl shadow-xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>Edit Sprint Dates</h3>
+              <h3 className="font-semibold text-base" style={{ color: '#37352F' }}>Edit Sprint Dates</h3>
               <button onClick={() => setEditDatesSprintId(null)} aria-label="Close edit sprint dates" className="text-gray-500 text-xl w-8 h-8 flex items-center justify-center">×</button>
             </div>
             <form onSubmit={updateSprintDates} className="space-y-4">
@@ -1209,7 +1209,7 @@ export default function BoardPage() {
                     onChange={(e) => setEditDatesForm({ ...editDatesForm, startDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1221,7 +1221,7 @@ export default function BoardPage() {
                     onChange={(e) => setEditDatesForm({ ...editDatesForm, endDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1232,7 +1232,7 @@ export default function BoardPage() {
                   type="submit"
                   disabled={updatingDates}
                   className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-                  style={{ background: '#c73009' }}
+                  style={{ background: '#C2410C' }}
                 >
                   {updatingDates ? 'Saving...' : 'Save Dates'}
                 </button>
@@ -1247,7 +1247,7 @@ export default function BoardPage() {
         <div className="fixed inset-0 bg-black/40 flex items-end sm:items-center justify-center z-50" onClick={() => { setShowCreateSprint(false); setSprintForm({ title: '', startDate: '', endDate: '' }); }}>
           <div className="bg-white w-full sm:max-w-sm rounded-t-2xl sm:rounded-xl shadow-xl p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
-              <h3 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>New Sprint</h3>
+              <h3 className="font-semibold text-base" style={{ color: '#37352F' }}>New Sprint</h3>
               <button onClick={() => { setShowCreateSprint(false); setSprintForm({ title: '', startDate: '', endDate: '' }); }} aria-label="Close new sprint dialog" className="text-gray-500 text-xl w-8 h-8 flex items-center justify-center">×</button>
             </div>
             <form onSubmit={createSprint} className="space-y-4">
@@ -1261,7 +1261,7 @@ export default function BoardPage() {
                   placeholder="e.g. Sprint 1"
                   className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                   style={{ color: '#111827' }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                   onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 />
               </div>
@@ -1274,7 +1274,7 @@ export default function BoardPage() {
                     onChange={(e) => setSprintForm({ ...sprintForm, startDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1286,7 +1286,7 @@ export default function BoardPage() {
                     onChange={(e) => setSprintForm({ ...sprintForm, endDate: e.target.value })}
                     className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                     style={{ color: '#111827' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -1297,7 +1297,7 @@ export default function BoardPage() {
                   type="submit"
                   disabled={creatingSprintLoading || !sprintForm.title}
                   className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-                  style={{ background: '#c73009' }}
+                  style={{ background: '#C2410C' }}
                 >
                   {creatingSprintLoading ? 'Creating...' : 'Create Sprint'}
                 </button>

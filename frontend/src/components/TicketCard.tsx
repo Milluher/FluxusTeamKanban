@@ -42,7 +42,7 @@ interface Props {
   sprint?: { title: string; endDate: string | null } | null;
 }
 
-export default function TicketCard({ ticket, onClick, isDragging, columnColor = '#e8390e', activeMemberIds, boardName, sprint }: Props) {
+export default function TicketCard({ ticket, onClick, isDragging, columnColor = '#C2410C', activeMemberIds, boardName, sprint }: Props) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging: isSortableDragging } = useSortable({ id: ticket.id });
 
   const priorityCfg = ticket.priority ? PRIORITY_CONFIG[ticket.priority] : null;
@@ -73,7 +73,7 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       ? {
           transform: 'rotate(1.5deg)',
           boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-          border: '1px solid #e8390e',
+          border: '1px solid #C2410C',
         }
       : {}),
   };
@@ -100,7 +100,7 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       onMouseEnter={(e) => {
         if (!isSortableDragging) {
           const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = '#e8390e';
+          el.style.borderColor = '#C2410C';
           el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)';
         }
       }}

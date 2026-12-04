@@ -49,7 +49,7 @@ export default function ResetPasswordPage() {
         <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8">
           <div className="flex items-center justify-center gap-2.5 mb-6">
             <Image src="/logo.png" width={36} height={36} alt="Fluxus" className="rounded-lg" />
-            <span className="text-lg font-bold tracking-tight" style={{ color: '#1a1f3c' }}>FluxusTeam</span>
+            <span className="text-lg font-bold tracking-tight" style={{ color: '#37352F' }}>FluxusTeam</span>
           </div>
 
           {success ? (
@@ -59,13 +59,13 @@ export default function ResetPasswordPage() {
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </div>
-              <h2 className="text-base font-bold mb-2" style={{ color: '#1a1f3c' }}>Password updated</h2>
+              <h2 className="text-base font-bold mb-2" style={{ color: '#37352F' }}>Password updated</h2>
               <p className="text-sm text-gray-500">Redirecting you to sign in...</p>
             </div>
           ) : (
             <>
               <div className="mb-6 text-center">
-                <h1 className="text-base font-bold" style={{ color: '#1a1f3c' }}>Set new password</h1>
+                <h1 className="text-base font-bold" style={{ color: '#37352F' }}>Set new password</h1>
                 <p className="text-sm text-gray-500 mt-1">Choose a new password for your account.</p>
               </div>
 
@@ -77,7 +77,7 @@ export default function ResetPasswordPage() {
                     value={form.newPassword}
                     onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
                     className={inputBase}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                     placeholder="At least 6 characters"
                     required
@@ -91,7 +91,7 @@ export default function ResetPasswordPage() {
                     value={form.confirmPassword}
                     onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
                     className={inputBase}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                     placeholder="Repeat new password"
                     required
@@ -104,9 +104,9 @@ export default function ResetPasswordPage() {
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 sm:py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all duration-150"
-                  style={{ background: loading ? '#f0a08a' : '#c73009', opacity: loading ? 0.8 : 1 }}
-                  onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
-                  onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
+                  style={{ background: loading ? '#f0a08a' : '#C2410C', opacity: loading ? 0.8 : 1 }}
+                  onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
+                  onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
                 >
                   {loading ? 'Saving...' : 'Set new password'}
                 </button>

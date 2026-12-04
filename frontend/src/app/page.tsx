@@ -69,7 +69,7 @@ export default function AuthPage() {
           {/* Logo + Brand */}
           <div className="flex items-center justify-center gap-2.5 mb-8">
             <Image src="/logo.png" width={40} height={40} alt="Fluxus" className="rounded-lg" />
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: '#1a1f3c' }}>FluxusTeam</h1>
+            <h1 className="text-xl font-bold tracking-tight" style={{ color: '#37352F' }}>FluxusTeam</h1>
           </div>
 
           {/* Tab switcher — underline style */}
@@ -80,14 +80,14 @@ export default function AuthPage() {
                 onClick={() => { setMode(m); setError(''); }}
                 className="flex-1 pb-2.5 text-sm font-semibold transition-all duration-150 relative"
                 style={{
-                  color: mode === m ? '#1a1f3c' : '#6b7280',
+                  color: mode === m ? '#37352F' : '#6b7280',
                 }}
               >
                 {m === 'login' ? 'Sign In' : 'Register'}
                 {mode === m && (
                   <span
                     className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
-                    style={{ background: '#c73009' }}
+                    style={{ background: '#C2410C' }}
                   />
                 )}
               </button>
@@ -104,8 +104,8 @@ export default function AuthPage() {
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className={inputBase}
                   onFocus={(e) => {
-                    e.currentTarget.style.borderColor = '#e8390e';
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+                    e.currentTarget.style.borderColor = '#C2410C';
+                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
                   }}
                   onBlur={(e) => {
                     e.currentTarget.style.borderColor = '#e5e7eb';
@@ -125,8 +125,8 @@ export default function AuthPage() {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={inputBase}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = '#e8390e';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+                  e.currentTarget.style.borderColor = '#C2410C';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = '#e5e7eb';
@@ -156,8 +156,8 @@ export default function AuthPage() {
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 className={inputBase}
                 onFocus={(e) => {
-                  e.currentTarget.style.borderColor = '#e8390e';
-                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+                  e.currentTarget.style.borderColor = '#C2410C';
+                  e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = '#e5e7eb';
@@ -185,11 +185,11 @@ export default function AuthPage() {
               disabled={loading}
               className="w-full py-3 sm:py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all duration-150 mt-1"
               style={{
-                background: loading ? '#f0a08a' : '#c73009',
+                background: loading ? '#f0a08a' : '#C2410C',
                 opacity: loading ? 0.8 : 1,
               }}
-              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
-              onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#c73009'; }}
+              onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
+              onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
             >
               {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
             </button>

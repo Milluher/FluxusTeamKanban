@@ -140,7 +140,7 @@ export default function NotificationBell({ userId }: Props) {
         {unread > 0 && (
           <span
             className="absolute top-0.5 right-0.5 sm:top-0 sm:right-0 min-w-[16px] h-4 px-1 rounded-full text-white text-[10px] font-bold flex items-center justify-center"
-            style={{ background: '#c73009' }}
+            style={{ background: '#C2410C' }}
           >
             {unread > 9 ? '9+' : unread}
           </span>
@@ -150,7 +150,7 @@ export default function NotificationBell({ userId }: Props) {
       {open && (
         <div className="absolute right-0 top-full mt-2 bg-white border border-gray-200 rounded-xl shadow-lg z-30 w-80">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-            <span className="text-sm font-semibold" style={{ color: '#1a1f3c' }}>Notifications</span>
+            <span className="text-sm font-semibold" style={{ color: '#37352F' }}>Notifications</span>
             {unread > 0 && (
               <button onClick={markAllRead} className="text-xs text-gray-500 hover:text-gray-600 transition-colors">
                 Mark all read
@@ -163,7 +163,7 @@ export default function NotificationBell({ userId }: Props) {
               onClick={enablePush}
               className="w-full flex items-center gap-2 px-4 py-2.5 border-b border-gray-100 hover:bg-gray-50 transition-colors text-left"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e8390e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
               </svg>
@@ -185,7 +185,7 @@ export default function NotificationBell({ userId }: Props) {
                 >
                   <div
                     className="w-2 h-2 rounded-full flex-shrink-0 mt-1.5"
-                    style={{ background: n.read ? '#d1d5db' : '#e8390e' }}
+                    style={{ background: n.read ? '#d1d5db' : '#C2410C' }}
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-semibold text-gray-700">{n.title}</p>

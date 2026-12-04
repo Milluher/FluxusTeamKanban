@@ -3,7 +3,15 @@
 @tailwind utilities;
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; background: #f7f8fa; color: #111827; }
+body { margin: 0; font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; background: #ffffff; color: #37352F; }
+
+/* The workspace sidebar is fixed to the left edge from `md` up, so every page
+   that shows it is pushed across by its width. Keyed on the sidebar being in
+   the page rather than on each page remembering a class, so a page cannot
+   forget it and slide underneath. */
+@media (min-width: 768px) {
+  body:has(.app-sidebar) { padding-left: 15rem; }
+}
 
 /* Prevent iOS input zoom — inputs must be at least 16px on mobile */
 input, select, textarea {
@@ -141,7 +149,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(232, 57, 14, 0.08);
+  background: rgba(194,65,12, 0.08);
   pointer-events: none;
 }
 .rich-editor-content .column-resize-handle {
@@ -150,7 +158,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   top: 0;
   bottom: 0;
   width: 4px;
-  background: #e8390e;
+  background: #C2410C;
   cursor: col-resize;
 }
 
@@ -186,8 +194,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   position: relative;
 }
 .rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"]:checked {
-  background: #e8390e;
-  border-color: #e8390e;
+  background: #C2410C;
+  border-color: #C2410C;
 }
 .rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"]:checked::after {
   content: '';

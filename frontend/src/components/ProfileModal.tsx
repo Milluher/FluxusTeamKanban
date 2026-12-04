@@ -49,7 +49,7 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
       >
         {/* Header */}
         <div className="sticky top-0 bg-white z-10 flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <h2 className="font-semibold text-base" style={{ color: '#1a1f3c' }}>My Profile</h2>
+          <h2 className="font-semibold text-base" style={{ color: '#37352F' }}>My Profile</h2>
           <button onClick={onClose} aria-label="Close profile" className="text-gray-500 hover:text-gray-600 text-2xl leading-none w-8 h-8 flex items-center justify-center">×</button>
         </div>
 
@@ -58,7 +58,7 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
           <div className="flex items-center gap-4">
             <Avatar name={user.name} className="w-16 h-16 text-xl" />
             <div>
-              <p className="font-semibold text-base" style={{ color: '#1a1f3c' }}>{user.name}</p>
+              <p className="font-semibold text-base" style={{ color: '#37352F' }}>{user.name}</p>
               <LastLogin value={user.lastLoginAt} labelled />
               <p className="text-sm text-gray-500">{user.email}</p>
               <span className={`mt-1 inline-block text-xs px-2 py-0.5 rounded-full font-medium ${user.role === 'admin' ? 'bg-orange-50 text-orange-700' : 'bg-gray-100 text-gray-500'}`}>
@@ -81,8 +81,8 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
                   value={form.currentPassword}
                   onChange={e => setForm({ ...form, currentPassword: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:border-transparent"
-                  style={{ '--tw-ring-color': '#e8390e' } as any}
-                  onFocus={e => e.currentTarget.style.borderColor = '#e8390e'}
+                  style={{ '--tw-ring-color': '#C2410C' } as any}
+                  onFocus={e => e.currentTarget.style.borderColor = '#C2410C'}
                   onBlur={e => e.currentTarget.style.borderColor = '#d1d5db'}
                   placeholder="Enter current password"
                   required
@@ -95,7 +95,7 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
                   value={form.newPassword}
                   onChange={e => setForm({ ...form, newPassword: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none"
-                  onFocus={e => e.currentTarget.style.borderColor = '#e8390e'}
+                  onFocus={e => e.currentTarget.style.borderColor = '#C2410C'}
                   onBlur={e => e.currentTarget.style.borderColor = '#d1d5db'}
                   placeholder="At least 6 characters"
                   required
@@ -109,7 +109,7 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
                   value={form.confirmPassword}
                   onChange={e => setForm({ ...form, confirmPassword: e.target.value })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none"
-                  onFocus={e => e.currentTarget.style.borderColor = '#e8390e'}
+                  onFocus={e => e.currentTarget.style.borderColor = '#C2410C'}
                   onBlur={e => e.currentTarget.style.borderColor = '#d1d5db'}
                   placeholder="Repeat new password"
                   required
@@ -126,7 +126,7 @@ export default function ProfileModal({ user, onClose, onLogout }: Props) {
                 type="submit"
                 disabled={saving}
                 className="w-full py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-white transition-colors disabled:opacity-50"
-                style={{ background: '#c73009' }}
+                style={{ background: '#C2410C' }}
               >
                 {saving ? 'Saving...' : 'Update Password'}
               </button>

@@ -81,10 +81,10 @@ export default function InvitePage() {
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm w-full max-w-sm px-6 py-8 sm:px-8">
         <div className="flex items-center gap-2 mb-6">
           <Image src="/logo.png" width={32} height={32} alt="Fluxus" />
-          <span className="font-bold text-lg" style={{ color: '#1a1f3c' }}>FluxusTeam</span>
+          <span className="font-bold text-lg" style={{ color: '#37352F' }}>FluxusTeam</span>
         </div>
 
-        <h1 className="text-xl font-bold mb-1" style={{ color: '#1a1f3c' }}>You're invited!</h1>
+        <h1 className="text-xl font-bold mb-1" style={{ color: '#37352F' }}>You're invited!</h1>
         <p className="text-sm text-gray-500 mb-6">Join <strong>{invite?.boardName}</strong> on FluxusTeam</p>
 
         <div className="flex rounded-lg overflow-hidden border border-gray-200 mb-5">
@@ -93,7 +93,7 @@ export default function InvitePage() {
               key={m}
               onClick={() => setMode(m)}
               className={`flex-1 py-2.5 min-h-[44px] text-sm font-medium transition-colors ${mode === m ? 'text-white' : 'text-gray-500 hover:bg-gray-50'}`}
-              style={mode === m ? { background: '#1a1f3c' } : {}}
+              style={mode === m ? { background: '#37352F' } : {}}
             >
               {m === 'register' ? 'Create Account' : 'Sign In'}
             </button>
@@ -132,7 +132,7 @@ export default function InvitePage() {
             type="submit"
             disabled={accepting}
             className="w-full py-3 sm:py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-white disabled:opacity-50"
-            style={{ background: '#c73009' }}
+            style={{ background: '#C2410C' }}
           >
             {accepting ? 'Joining...' : `Join ${invite?.boardName}`}
           </button>

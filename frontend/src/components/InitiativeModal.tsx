@@ -26,8 +26,8 @@ const inputStyle: React.CSSProperties = {
 
 const inputFocus = {
   onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    e.currentTarget.style.borderColor = '#e8390e';
-    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+    e.currentTarget.style.borderColor = '#C2410C';
+    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
   },
   onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     e.currentTarget.style.borderColor = '#e5e7eb';
@@ -90,7 +90,7 @@ export default function InitiativeModal({ initiative, boardId, onClose, onSaved 
         onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
       >
         <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-          <h3 className="font-bold text-base" style={{ color: '#1a1f3c' }}>
+          <h3 className="font-bold text-base" style={{ color: '#37352F' }}>
             {initiative ? 'Edit Initiative' : 'New Initiative'}
           </h3>
           <button
@@ -177,7 +177,7 @@ export default function InitiativeModal({ initiative, boardId, onClose, onSaved 
             type="submit"
             disabled={saving || !title.trim() || !description.trim() || (!initiative && !targetBoardId)}
             className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-            style={{ background: '#c73009' }}
+            style={{ background: '#C2410C' }}
           >
             {saving ? 'Saving…' : initiative ? 'Save changes' : 'Create Initiative'}
           </button>

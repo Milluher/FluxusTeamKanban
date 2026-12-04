@@ -17,10 +17,10 @@ interface Props {
   members?: { user: User }[];
 }
 
-const ACCENT = '#e8390e';
+const ACCENT = '#C2410C';
 // Brand red is 4.18:1 — below AA as text or behind white text.
-const ACCENT_TEXT = '#c73009';
-const NAVY = '#1a1f3c';
+const ACCENT_TEXT = '#C2410C';
+const NAVY = '#37352F';
 
 // Modal state machine — text prompts and destructive confirms
 type ModalState =
@@ -407,7 +407,7 @@ export default function BoardCanvas({ boardId, isAdmin, onCountChange, currentUs
                   {/* Block header */}
                   <div
                     className="flex items-center gap-2 px-3 py-2 border-b border-gray-200"
-                    style={{ background: '#f0f2f5' }}
+                    style={{ background: '#F7F7F5' }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: ACCENT_TEXT }} />
                     <h4
@@ -603,7 +603,7 @@ export default function BoardCanvas({ boardId, isAdmin, onCountChange, currentUs
                   aria-label={MODAL_TITLES[modal.kind]}
                   className="w-full px-3 py-2.5 text-sm rounded-lg border border-gray-200 outline-none"
                   style={{ color: '#111827' }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = ACCENT; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                   onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                 />
 

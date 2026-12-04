@@ -36,8 +36,8 @@ const inputStyle: React.CSSProperties = {
 
 const inputFocus = {
   onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    e.currentTarget.style.borderColor = '#e8390e';
-    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+    e.currentTarget.style.borderColor = '#C2410C';
+    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
   },
   onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     e.currentTarget.style.borderColor = '#e5e7eb';
@@ -382,7 +382,7 @@ export default function PrdBuilderModal({
         <div className="px-5 py-4 border-b border-gray-200 flex items-start gap-3 flex-shrink-0">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 mb-0.5">
-              <h2 className="font-bold text-base min-w-0 truncate" style={{ color: '#1a1f3c' }}>
+              <h2 className="font-bold text-base min-w-0 truncate" style={{ color: '#37352F' }}>
                 {draft.title || 'Untitled PRD'}
               </h2>
               {(() => {
@@ -565,7 +565,7 @@ export default function PrdBuilderModal({
                       onClick={() => (editable ? togglePersona(persona.id) : viewPersona(persona.id))}
                       className="text-xs font-semibold px-2.5 py-1 rounded-full border transition-colors disabled:opacity-70"
                       style={picked
-                        ? { background: '#fff7f5', color: '#c73009', borderColor: '#fbd5c8' }
+                        ? { background: '#FFF4ED', color: '#C2410C', borderColor: '#fbd5c8' }
                         : { background: 'white', color: '#6b7280', borderColor: '#e5e7eb' }}
                     >
                       {persona.name}
@@ -588,7 +588,7 @@ export default function PrdBuilderModal({
               >
                 <div className="flex items-start gap-2 mb-2">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold truncate" style={{ color: '#1a1f3c' }}>{viewedName}</p>
+                    <p className="text-sm font-bold truncate" style={{ color: '#37352F' }}>{viewedName}</p>
                     {viewedPersona?.board && viewedPersona.boardId !== prd.boardId && (
                       <p className="text-xs text-gray-500">On {viewedPersona.board.name}</p>
                     )}
@@ -657,7 +657,7 @@ export default function PrdBuilderModal({
                 return (
                   <div key={block.id} className="rounded-xl border border-gray-200 p-3">
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm font-bold min-w-0 truncate" style={{ color: '#1a1f3c' }}>
+                      <span className="text-sm font-bold min-w-0 truncate" style={{ color: '#37352F' }}>
                         {block.role}
                       </span>
                       <span className="text-xs text-gray-500 truncate">{block.assignee.name}</span>
@@ -766,7 +766,7 @@ export default function PrdBuilderModal({
                     onClick={addBlock}
                     disabled={blockBusy === 'new' || !newBlock.role.trim() || !newBlock.assigneeId}
                     className="px-4 py-2 min-h-[40px] rounded-lg text-sm font-bold text-white disabled:opacity-50 flex-shrink-0"
-                    style={{ background: '#c73009' }}
+                    style={{ background: '#C2410C' }}
                   >
                     {blockBusy === 'new' ? 'Adding…' : 'Add block'}
                   </button>
@@ -854,7 +854,7 @@ export default function PrdBuilderModal({
                     onClick={addApprover}
                     disabled={blockBusy === 'approver' || !newApproverId}
                     className="px-4 py-2 min-h-[40px] rounded-lg text-sm font-bold text-white disabled:opacity-50 flex-shrink-0"
-                    style={{ background: '#c73009' }}
+                    style={{ background: '#C2410C' }}
                   >
                     {blockBusy === 'approver' ? 'Adding…' : 'Add approver'}
                   </button>
@@ -868,7 +868,7 @@ export default function PrdBuilderModal({
               {/* The approver's own decision. Only once published — there is
                   nothing to sign off on a draft. */}
               {myApproval && published && (
-                <div className="rounded-xl border p-3" style={{ borderColor: '#fbd5c8', background: '#fff7f5' }}>
+                <div className="rounded-xl border p-3" style={{ borderColor: '#fbd5c8', background: '#FFF4ED' }}>
                   <p className="text-xs font-semibold text-gray-700 mb-2">
                     {myApproval.status === 'pending'
                       ? 'You were asked to approve this PRD'
@@ -978,7 +978,7 @@ export default function PrdBuilderModal({
                     disabled={publishing}
                     title={missing.length ? `${missing.length} required section(s) still blank` : 'Publish this PRD'}
                     className="px-4 py-2 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
-                    style={{ background: '#c73009' }}
+                    style={{ background: '#C2410C' }}
                   >
                     {publishing ? 'Publishing…' : 'Publish'}
                   </button>
@@ -1024,7 +1024,7 @@ function PersonaInfoButton({ name, open, onClick }: { name: string; open: boolea
       aria-expanded={open}
       title={`View ${name}`}
       className="w-5 h-5 inline-flex items-center justify-center rounded-full transition-colors hover:bg-gray-100"
-      style={{ color: open ? '#c73009' : '#9ca3af' }}
+      style={{ color: open ? '#C2410C' : '#9ca3af' }}
     >
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
         <circle cx="12" cy="12" r="9.5" />

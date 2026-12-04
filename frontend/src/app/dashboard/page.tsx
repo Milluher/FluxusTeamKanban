@@ -128,7 +128,7 @@ export default function DashboardPage() {
         {/* Page header */}
         <div className="flex items-center justify-between mb-5 sm:mb-7">
           <div className="min-w-0">
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: '#1a1f3c' }}>
+            <h1 className="text-xl font-bold tracking-tight" style={{ color: '#37352F' }}>
               {view === 'tickets' ? 'Your Tickets' : 'Your Boards'}
             </h1>
             <p className="text-sm mt-0.5 text-gray-600">
@@ -146,7 +146,7 @@ export default function DashboardPage() {
                 aria-pressed={view === 'tickets'}
                 className="px-3 py-1.5 transition-all"
                 style={{
-                  background: view === 'tickets' ? '#1a1f3c' : 'white',
+                  background: view === 'tickets' ? '#37352F' : 'white',
                   color: view === 'tickets' ? 'white' : '#6b7280',
                 }}
               >
@@ -157,7 +157,7 @@ export default function DashboardPage() {
                 aria-pressed={view === 'boards'}
                 className="px-3 py-1.5 transition-all"
                 style={{
-                  background: view === 'boards' ? '#1a1f3c' : 'white',
+                  background: view === 'boards' ? '#37352F' : 'white',
                   color: view === 'boards' ? 'white' : '#6b7280',
                 }}
               >
@@ -169,17 +169,17 @@ export default function DashboardPage() {
             onClick={() => setShowCreate(true)}
             className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold border transition-all duration-150"
             style={{
-              color: '#c73009',
-              borderColor: '#e8390e',
+              color: '#C2410C',
+              borderColor: '#C2410C',
               background: 'white',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#c73009';
+              e.currentTarget.style.background = '#C2410C';
               e.currentTarget.style.color = 'white';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'white';
-              e.currentTarget.style.color = '#c73009';
+              e.currentTarget.style.color = '#C2410C';
             }}
           >
             <span className="text-base leading-none font-bold">+</span>
@@ -197,7 +197,7 @@ export default function DashboardPage() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-                <h3 className="font-bold text-base" style={{ color: '#1a1f3c' }}>New Board</h3>
+                <h3 className="font-bold text-base" style={{ color: '#37352F' }}>New Board</h3>
                 <button type="button" onClick={() => setShowCreate(false)} aria-label="Close new board dialog" className="w-7 h-7 flex items-center justify-center rounded-lg text-gray-500 bg-gray-100 hover:bg-gray-200 text-lg">×</button>
               </div>
               <div className="px-5 py-5 space-y-4">
@@ -210,7 +210,7 @@ export default function DashboardPage() {
                     onChange={(e) => setNewBoardName(e.target.value)}
                     placeholder="e.g. Product Roadmap"
                     className="w-full px-3 py-2.5 text-sm text-gray-900 placeholder-gray-500 outline-none rounded-lg border border-gray-200 transition-all"
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#e8390e'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
                   />
                 </div>
@@ -236,9 +236,9 @@ export default function DashboardPage() {
                   type="submit"
                   disabled={creating || !newBoardName.trim()}
                   className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all disabled:opacity-50"
-                  style={{ background: '#c73009' }}
-                  onMouseEnter={(e) => { if (!creating) e.currentTarget.style.background = '#c73009'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = '#c73009'; }}
+                  style={{ background: '#C2410C' }}
+                  onMouseEnter={(e) => { if (!creating) e.currentTarget.style.background = '#C2410C'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = '#C2410C'; }}
                 >
                   {creating ? 'Creating...' : 'Create Board'}
                 </button>
@@ -265,16 +265,16 @@ export default function DashboardPage() {
           const BoardCard = ({ board }: { board: typeof boards[0] }) => (
             <div
               className="bg-white border border-gray-200 rounded-xl transition-all duration-150 relative overflow-hidden hover:shadow-sm group"
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = '#e8390e'; }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = '#C2410C'; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = '#e5e7eb'; }}
             >
-              <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-xl" style={{ background: '#e8390e' }} />
+              <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-xl" style={{ background: '#C2410C' }} />
               <div
                 className="pl-5 pr-5 py-4 sm:py-5 cursor-pointer"
                 onClick={() => router.push(`/board/${board.id}`)}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="font-semibold text-base truncate min-w-0" style={{ color: '#1a1f3c' }}>
+                  <h3 className="font-semibold text-base truncate min-w-0" style={{ color: '#37352F' }}>
                     <Link
                       href={`/board/${board.id}`}
                       onClick={(e) => e.stopPropagation()}
@@ -329,7 +329,7 @@ export default function DashboardPage() {
               </div>
               <p className="text-base font-semibold text-gray-700 mb-1">No boards yet</p>
               <p className="text-sm text-gray-500 mb-5">Create your first board to start collaborating</p>
-              <button onClick={() => setShowCreate(true)} className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white" style={{ background: '#c73009' }}>
+              <button onClick={() => setShowCreate(true)} className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white" style={{ background: '#C2410C' }}>
                 Create your first board
               </button>
             </div>

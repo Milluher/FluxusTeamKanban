@@ -61,7 +61,7 @@ function TicketColumn({
         ref={setNodeRef}
         className="flex-1 rounded-xl p-2.5 transition-all duration-150 min-h-24"
         style={isOver
-          ? { background: '#fff7f5', border: '2px dashed #e8390e' }
+          ? { background: '#FFF4ED', border: '2px dashed #C2410C' }
           : { background: '#ebedf0', border: '2px solid transparent' }}
       >
         <SortableContext items={column.tickets.map((t) => t.id)} strategy={verticalListSortingStrategy}>
@@ -88,9 +88,9 @@ function TicketColumn({
         {isOver && (
           <div
             className="rounded-lg border-2 border-dashed h-14 flex items-center justify-center mt-2"
-            style={{ borderColor: '#e8390e', background: '#fff7f5' }}
+            style={{ borderColor: '#C2410C', background: '#FFF4ED' }}
           >
-            <span className="text-xs font-medium" style={{ color: '#c73009' }}>Drop here</span>
+            <span className="text-xs font-medium" style={{ color: '#C2410C' }}>Drop here</span>
           </div>
         )}
       </div>
@@ -174,7 +174,7 @@ export default function MyTicketsView({ tickets, boards, loading, onShowBoards, 
         <button
           onClick={onShowBoards}
           className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white"
-          style={{ background: '#c73009' }}
+          style={{ background: '#C2410C' }}
         >
           Browse boards
         </button>

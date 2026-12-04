@@ -475,7 +475,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
         <span key={keyPrefix}>
           {parts.map((part, i) =>
             i % 2 === 1
-              ? <span key={i} className="font-semibold" style={{ color: '#c73009' }}>@{part}</span>
+              ? <span key={i} className="font-semibold" style={{ color: '#C2410C' }}>@{part}</span>
               : <span key={i}>{part}</span>
           )}
         </span>
@@ -504,8 +504,8 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
 
   const inputFocusHandlers = {
     onFocus: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      e.currentTarget.style.borderColor = '#e8390e';
-      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+      e.currentTarget.style.borderColor = '#C2410C';
+      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
     },
     onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       e.currentTarget.style.borderColor = '#e5e7eb';
@@ -542,7 +542,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                   if (e.key === 'Enter') { e.preventDefault(); commitField('title'); }
                 }}
                 className="w-full text-lg font-bold text-gray-900 outline-none pb-1 bg-white"
-                style={{ borderBottom: '2px solid #e8390e' }}
+                style={{ borderBottom: '2px solid #C2410C' }}
                 autoFocus
               />
             ) : (
@@ -552,7 +552,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                 aria-label="Edit title"
                 className="w-full text-left rounded outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
               >
-                <h2 className="text-lg font-bold leading-snug" style={{ color: '#1a1f3c' }}>{ticket.title}</h2>
+                <h2 className="text-lg font-bold leading-snug" style={{ color: '#37352F' }}>{ticket.title}</h2>
               </button>
             )}
             <p className="text-xs mt-1 text-gray-500">
@@ -603,7 +603,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                       onClick={() => commitField('description')}
                       disabled={savingField === 'description'}
                       className="px-2.5 py-1 rounded-lg text-xs font-semibold text-white disabled:opacity-50"
-                      style={{ background: '#c73009' }}
+                      style={{ background: '#C2410C' }}
                     >
                       {savingField === 'description' ? 'Saving…' : 'Save'}
                     </button>
@@ -823,7 +823,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                       )}
                     </div>
                   ) : (
-                    <p className="mt-1.5 text-sm" style={{ color: '#c73009' }}>
+                    <p className="mt-1.5 text-sm" style={{ color: '#C2410C' }}>
                       Not set — choose one
                     </p>
                   ),
@@ -872,7 +872,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         onClick={openTicketPrd}
                         disabled={prdLoading}
                         className="mt-1.5 text-xs font-semibold px-2.5 py-1.5 min-h-[32px] rounded-lg border bg-white hover:bg-gray-50 disabled:opacity-50 transition-colors"
-                        style={{ color: '#c73009', borderColor: '#fbd5c8' }}
+                        style={{ color: '#C2410C', borderColor: '#fbd5c8' }}
                       >
                         {prdLoading ? 'Opening…' : 'Open PRD'}
                       </button>
@@ -904,7 +904,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     <div className="mt-1.5">
                       <span
                         className="inline-flex text-xs font-semibold px-2.5 py-1 rounded-full"
-                        style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}
+                        style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}
                       >
                         {ticket.status}
                       </span>
@@ -1121,7 +1121,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         type="button"
                         onClick={() => setViewingFile(f)}
                         className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full border transition-all duration-150 max-w-full"
-                        style={{ color: '#c73009', background: '#fff7f5', borderColor: '#fbd5c8' }}
+                        style={{ color: '#C2410C', background: '#FFF4ED', borderColor: '#fbd5c8' }}
                         title="Open product doc"
                       >
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="flex-shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -1301,9 +1301,9 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     else { setDepSearch(''); setDepResults([]); }
                   }}
                   className="text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all duration-150"
-                  style={{ color: '#c73009', borderColor: '#e8390e', background: 'white' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = '#c73009'; e.currentTarget.style.color = 'white'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#c73009'; }}
+                  style={{ color: '#C2410C', borderColor: '#C2410C', background: 'white' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = '#C2410C'; e.currentTarget.style.color = 'white'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = 'white'; e.currentTarget.style.color = '#C2410C'; }}
                 >
                   + Add
                 </button>
@@ -1384,7 +1384,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
               Comments
               <span
                 className="ml-1 px-1.5 py-0.5 rounded-full text-xs font-bold"
-                style={{ background: '#fff7f5', color: '#c73009' }}
+                style={{ background: '#FFF4ED', color: '#C2410C' }}
               >
                 {(ticket.comments || []).length}
               </span>
@@ -1468,8 +1468,8 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                         outline: 'none',
                       }}
                       onFocus={(e) => {
-                        e.currentTarget.style.borderColor = '#e8390e';
-                        e.currentTarget.style.boxShadow = '0 0 0 3px rgba(232,57,14,0.1)';
+                        e.currentTarget.style.borderColor = '#C2410C';
+                        e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)';
                       }}
                       onBlur={(e) => {
                         e.currentTarget.style.borderColor = '#e5e7eb';
@@ -1535,9 +1535,9 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
                     type="submit"
                     disabled={submittingComment || (!comment.trim() && commentImages.length === 0)}
                     className="self-end px-4 py-1.5 rounded-lg text-xs font-bold text-white transition-all duration-150 disabled:opacity-40"
-                    style={{ background: '#c73009' }}
-                    onMouseEnter={(e) => { if (!submittingComment && (comment.trim() || commentImages.length > 0)) e.currentTarget.style.background = '#c73009'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.background = '#c73009'; }}
+                    style={{ background: '#C2410C' }}
+                    onMouseEnter={(e) => { if (!submittingComment && (comment.trim() || commentImages.length > 0)) e.currentTarget.style.background = '#C2410C'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.background = '#C2410C'; }}
                   >
                     {submittingComment ? 'Posting...' : 'Post'}
                   </button>

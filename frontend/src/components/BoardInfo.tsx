@@ -57,7 +57,7 @@ export default function BoardInfo({ boardId, isAdmin, currentUser, members }: Pr
     <>
       {slimRow && (
         <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 sm:px-6 h-12 flex items-center gap-2 sm:gap-3 overflow-x-auto">
-          <span className="text-sm font-bold flex-shrink-0" style={{ color: '#1a1f3c' }}>Board info</span>
+          <span className="text-sm font-bold flex-shrink-0" style={{ color: '#37352F' }}>Board info</span>
           <span className="text-gray-300 flex-shrink-0" aria-hidden="true">·</span>
           <span className="text-xs text-gray-600 flex-shrink-0">Overview not set up</span>
           <span className="text-gray-300 flex-shrink-0" aria-hidden="true">·</span>
@@ -65,7 +65,7 @@ export default function BoardInfo({ boardId, isAdmin, currentUser, members }: Pr
           <button
             onClick={() => setExpandedPersisted(true)}
             className="flex-shrink-0 flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all duration-150"
-            style={{ color: '#c73009', background: '#fff7f5', border: '1px solid #fbd5c8' }}
+            style={{ color: '#C2410C', background: '#FFF4ED', border: '1px solid #fbd5c8' }}
           >
             <span className="text-sm leading-none font-bold">+</span>
             Add

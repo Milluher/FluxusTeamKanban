@@ -108,7 +108,7 @@ export default function AdminPage() {
       <AppHeader user={currentUser} current="admin" />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <h1 className="text-xl sm:text-2xl font-bold mb-5 sm:mb-6" style={{ color: '#1a1f3c' }}>User Management</h1>
+        <h1 className="text-xl sm:text-2xl font-bold mb-5 sm:mb-6" style={{ color: '#37352F' }}>User Management</h1>
 
         {roleMsg && (
           <p role="alert" className="text-sm text-red-700 mb-4">{roleMsg}</p>
@@ -131,7 +131,7 @@ export default function AdminPage() {
                 </div>
               </div>
               {isOwner(u) ? (
-                <span className="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap" style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}>Owner</span>
+                <span className="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap" style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}>Owner</span>
               ) : u.id !== currentUser?.id && (
                 <div className="flex items-center gap-1.5 flex-shrink-0">
                   {isSuperAdmin && (
@@ -203,7 +203,7 @@ export default function AdminPage() {
                   <td className="px-5 py-3 whitespace-nowrap"><LastLogin value={u.lastLoginAt} className="text-sm text-gray-600" /></td>
                   <td className="px-5 py-3 text-right">
                     {isOwner(u) ? (
-                      <span className="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap" style={{ background: '#fff7f5', color: '#c73009', border: '1px solid #fbd5c8' }}>Owner</span>
+                      <span className="text-xs px-2.5 py-1 rounded-full font-semibold whitespace-nowrap" style={{ background: '#FFF4ED', color: '#C2410C', border: '1px solid #fbd5c8' }}>Owner</span>
                     ) : u.id !== currentUser?.id && (
                       <div className="flex items-center justify-end">
                         <RowMenu
@@ -228,7 +228,7 @@ export default function AdminPage() {
         <div className="fixed inset-0 bg-black/40 flex items-end sm:items-center justify-center z-50" onClick={() => setLinkModal(null)}>
           <div className="bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-md p-6" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold" style={{ color: '#1a1f3c' }}>Password Reset Link</h3>
+              <h3 className="font-semibold" style={{ color: '#37352F' }}>Password Reset Link</h3>
               <button onClick={() => setLinkModal(null)} aria-label="Close password reset link" className="text-gray-500 text-xl w-8 h-8 flex items-center justify-center">×</button>
             </div>
             <p className="text-sm text-gray-500 mb-4">Share this link with <strong>{linkModal.name}</strong>. It expires in 24 hours.</p>
@@ -242,7 +242,7 @@ export default function AdminPage() {
                 <button
                   onClick={copyLink}
                   className="w-full py-2.5 min-h-[44px] rounded-lg text-sm font-semibold text-white transition-colors"
-                  style={{ background: copied ? '#34d399' : '#c73009' }}
+                  style={{ background: copied ? '#34d399' : '#C2410C' }}
                 >
                   {copied ? 'Copied!' : 'Copy Link'}
                 </button>
