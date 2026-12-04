@@ -163,7 +163,7 @@ export default function AuthPage() {
                   e.currentTarget.style.borderColor = '#e5e7eb';
                   e.currentTarget.style.boxShadow = 'none';
                 }}
-                placeholder="••••••••"
+                placeholder="Your password"
                 required
               />
             </div>

@@ -9,6 +9,15 @@ import MyTicketsView from '@/components/MyTicketsView';
 import api from '@/lib/api';
 import { AssignedTicket, Board, User } from '@/types';
 import { useInactivityTimeout } from '@/lib/useInactivityTimeout';
+import { avatarColor } from '@/lib/avatar';
+
+/** A Notion-style greeting for the home page, by the visitor's own clock. */
+function greeting(now = new Date()): string {
+  const h = now.getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
 
 export default function DashboardPage() {
   useInactivityTimeout();
@@ -124,14 +133,14 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-[#f7f8fa]">
       <AppHeader user={user} current="boards" />
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
         {/* Page header */}
         <div className="flex items-center justify-between mb-5 sm:mb-7">
           <div className="min-w-0">
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: '#37352F' }}>
-              {view === 'tickets' ? 'Your Tickets' : 'Your Boards'}
+            <h1 className="text-[26px] sm:text-[32px] font-bold tracking-tight leading-tight text-ink">
+              {greeting()}{user ? `, ${user.name.trim().split(/\s+/)[0]}` : ''}
             </h1>
-            <p className="text-sm mt-0.5 text-gray-600">
+            <p className="text-sm mt-1 text-muted">
               {view === 'tickets'
                 ? loadingTickets
                   ? 'Loading your assigned work…'
@@ -140,26 +149,18 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <div className="flex rounded-lg overflow-hidden text-xs font-semibold border border-gray-200">
+            <div className="flex rounded-lg p-0.5 text-[13px] bg-canvas border border-line">
               <button
                 onClick={() => chooseView('tickets')}
                 aria-pressed={view === 'tickets'}
-                className="px-3 py-1.5 transition-all"
-                style={{
-                  background: view === 'tickets' ? '#37352F' : 'white',
-                  color: view === 'tickets' ? 'white' : '#6b7280',
-                }}
+                className={`px-3 py-1.5 rounded-md transition-all ${view === 'tickets' ? 'bg-white text-ink font-medium shadow-sm' : 'text-muted'}`}
               >
                 My tickets{!loadingTickets && ` · ${myTickets.length}`}
               </button>
               <button
                 onClick={() => chooseView('boards')}
                 aria-pressed={view === 'boards'}
-                className="px-3 py-1.5 transition-all"
-                style={{
-                  background: view === 'boards' ? '#37352F' : 'white',
-                  color: view === 'boards' ? 'white' : '#6b7280',
-                }}
+                className={`px-3 py-1.5 rounded-md transition-all ${view === 'boards' ? 'bg-white text-ink font-medium shadow-sm' : 'text-muted'}`}
               >
                 Boards &middot; {boards.length}
               </button>
@@ -167,23 +168,10 @@ export default function DashboardPage() {
 
           {user?.role === 'admin' && view === 'boards' && (<button
             onClick={() => setShowCreate(true)}
-            className="flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-lg text-sm font-semibold border transition-all duration-150"
-            style={{
-              color: '#C2410C',
-              borderColor: '#C2410C',
-              background: 'white',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#C2410C';
-              e.currentTarget.style.color = 'white';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'white';
-              e.currentTarget.style.color = '#C2410C';
-            }}
+            className="flex items-center gap-1.5 px-3.5 h-9 rounded-md text-[13px] font-semibold text-white bg-accent hover:bg-accent-hover transition-colors"
           >
-            <span className="text-base leading-none font-bold">+</span>
-            New Board
+            <span className="text-base leading-none font-bold" aria-hidden="true">+</span>
+            New board
           </button>)}
           </div>
         </div>
@@ -263,18 +251,14 @@ export default function DashboardPage() {
           const sharedBoards = boards.filter((b) => (b as any).userRole !== 'admin');
 
           const BoardCard = ({ board }: { board: typeof boards[0] }) => (
-            <div
-              className="bg-white border border-gray-200 rounded-xl transition-all duration-150 relative overflow-hidden hover:shadow-sm group"
-              onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = '#C2410C'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = '#e5e7eb'; }}
-            >
-              <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-xl" style={{ background: '#C2410C' }} />
+            <div className="bg-white border border-line rounded-lg transition-all duration-150 relative overflow-hidden hover:border-[#D3D3CF] hover:shadow-[0_1px_3px_rgba(15,15,15,0.07)] group">
               <div
-                className="pl-5 pr-5 py-4 sm:py-5 cursor-pointer"
+                className="px-4 py-4 cursor-pointer"
                 onClick={() => router.push(`/board/${board.id}`)}
               >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="font-semibold text-base truncate min-w-0" style={{ color: '#37352F' }}>
+                <span aria-hidden="true" className="block w-7 h-7 rounded-md mb-3" style={{ background: avatarColor(board.name) }} />
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <h3 className="font-semibold text-[15px] truncate min-w-0 text-ink">
                     <Link
                       href={`/board/${board.id}`}
                       onClick={(e) => e.stopPropagation()}
@@ -285,7 +269,7 @@ export default function DashboardPage() {
                   </h3>
                   <div className="flex items-center gap-1.5 flex-shrink-0">
                     {(board as any).userRole !== 'admin' && (
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">Shared</span>
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-canvas text-muted font-medium">Shared</span>
                     )}
                     {user?.role === 'admin' && (
                       <RowMenu
@@ -299,18 +283,12 @@ export default function DashboardPage() {
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-4 text-xs text-gray-500">
+                <div className="flex items-center gap-4 text-xs text-muted">
                   <span className="flex items-center gap-1.5">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
                     </svg>
                     {(board as any)._count?.members ?? board.members?.length ?? 0} members
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h12v2H3v-2zm0 4h12v2H3v-2z"/>
-                    </svg>
-                    {board.columns?.length ?? 0} columns
                   </span>
                 </div>
               </div>

@@ -171,7 +171,7 @@ export default function BoardToolbar({
         onClick={onNewTicket}
         className="order-first sm:order-none sm:ml-auto flex-shrink-0 flex items-center gap-1.5 text-xs font-bold text-white px-3 py-1.5 min-h-[32px] rounded-lg transition-all duration-150"
         style={{ background: '#C2410C' }}
-        onMouseEnter={(e) => { e.currentTarget.style.background = '#a82607'; }}
+        onMouseEnter={(e) => { e.currentTarget.style.background = '#9A3412'; }}
         onMouseLeave={(e) => { e.currentTarget.style.background = '#C2410C'; }}
       >
         <span className="text-sm leading-none font-bold">+</span>

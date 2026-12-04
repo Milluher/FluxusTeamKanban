@@ -156,6 +156,10 @@ router.get('/assigned', authenticate, async (req, res) => {
         column: {
           select: { id: true, name: true, board: { select: { id: true, name: true, type: true } } },
         },
+        // Every one of these is assigned to the caller, but the card reads the
+        // assignee off the ticket; without it, "My tickets" said "Unassigned"
+        // on every card.
+        assignee: { select: { id: true, name: true } },
         sprint: { select: { id: true, title: true, endDate: true } },
         initiative: { select: { id: true, title: true, status: true } },
         prd: { select: { id: true, title: true, status: true } },
