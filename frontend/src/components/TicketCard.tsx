@@ -15,12 +15,17 @@ const TYPE_STYLES: Record<string, string> = {
   frontend: 'bg-green-50 text-green-700',
 };
 
-const PRIORITY_CONFIG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  low:    { label: 'Low',       color: '#6b7280', bg: '#f9fafb', border: '#d1d5db' },
-  medium: { label: 'Medium',    color: '#b45309', bg: '#fffbeb', border: '#fcd34d' },
-  high:   { label: 'High',      color: '#c2410c', bg: '#fff7ed', border: '#fed7aa' },
-  urgent: { label: 'Urgent 🔥', color: '#b91c1c', bg: '#fef2f2', border: '#fecaca' },
+// Priority is a small coloured dot and a word, not a chip: on a board full of
+// cards, a chip on every one is what made the whole thing loud.
+const PRIORITY_CONFIG: Record<string, { label: string; color: string }> = {
+  low:    { label: 'Low',    color: '#6F6E69' },
+  medium: { label: 'Medium', color: '#6F6E69' },
+  high:   { label: 'High',   color: '#B45309' },
+  urgent: { label: 'Urgent', color: '#B91C1C' },
 };
+
+/** First name only on a card: full names were truncating mid-surname. */
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
 interface Props {
   ticket: Ticket;
@@ -52,8 +57,8 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
     transition,
     opacity: isSortableDragging ? 0.35 : 1,
     background: 'white',
-    border: '1px solid #e5e7eb',
-    borderRadius: '10px',
+    border: '1px solid #E9E9E7',
+    borderRadius: '8px',
     padding: '12px',
     cursor: 'pointer',
     position: 'relative',
@@ -68,12 +73,11 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
     WebkitUserSelect: 'none',
     userSelect: 'none',
     WebkitTouchCallout: 'none',
-    ...(priorityCfg && !isDragging ? { borderLeft: `3px solid ${priorityCfg.border}` } : {}),
     ...(isDragging
       ? {
           transform: 'rotate(1.5deg)',
           boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-          border: '1px solid #C2410C',
+          border: '1px solid #D3D3CF',
         }
       : {}),
   };
@@ -100,14 +104,14 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       onMouseEnter={(e) => {
         if (!isSortableDragging) {
           const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = '#C2410C';
-          el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)';
+          el.style.borderColor = '#D3D3CF';
+          el.style.boxShadow = '0 1px 3px rgba(15,15,15,0.07)';
         }
       }}
       onMouseLeave={(e) => {
         if (!isSortableDragging) {
           const el = e.currentTarget as HTMLDivElement;
-          el.style.borderColor = '#e5e7eb';
+          el.style.borderColor = '#E9E9E7';
           el.style.boxShadow = 'none';
         }
       }}
@@ -115,7 +119,7 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       {/* Board — only in views that mix boards together */}
       {boardName && (
         <div className="mb-1.5 flex">
-          <span className="inline-flex items-center gap-1 min-w-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+          <span className="inline-flex items-center gap-1 min-w-0 text-xs font-medium px-1.5 py-0.5 rounded bg-canvas text-muted">
             <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" className="flex-shrink-0" aria-hidden="true">
               <path d="M3 3h6v12H3V3zm8 0h6v8h-6V3zm8 0h2v18h-2V3zM3 17h6v4H3v-4zm8-4h6v8h-6v-8z"/>
             </svg>
@@ -125,27 +129,27 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       )}
 
       {/* Title */}
-      <p className="text-sm font-semibold text-gray-800 mb-2 line-clamp-2 leading-5">
+      <p className="text-sm font-medium text-ink mb-2 line-clamp-2 leading-5">
         {ticket.title}
       </p>
 
       {/* Description — plain text, or checklist progress when there are task items */}
       {preview.kind === 'text' && (
-        <p className="text-xs text-gray-500 leading-relaxed mb-2.5 line-clamp-2">
+        <p className="text-xs text-muted leading-relaxed mb-2.5 line-clamp-2">
           {preview.text}
         </p>
       )}
       {preview.kind === 'checklist' && (() => {
         const complete = preview.done === preview.total;
-        const fill = complete ? '#16a34a' : '#0ea5e9';
+        const fill = complete ? '#448361' : '#9B9A97';
         return (
           <div className="mb-2.5">
-            <span className="text-xs font-medium" style={{ color: complete ? '#15803d' : '#6b7280' }}>
+            <span className="text-xs" style={{ color: complete ? '#25694B' : '#6F6E69' }}>
               {preview.done} of {preview.total} done
             </span>
             <div
               className="mt-1 h-[3px] w-full rounded-full overflow-hidden"
-              style={{ background: '#e5e7eb' }}
+              style={{ background: '#EFEFED' }}
               role="progressbar"
               aria-label={`Checklist: ${preview.done} of ${preview.total} done`}
               aria-valuenow={preview.done}
@@ -165,17 +169,17 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       {(ticket.epic || ticket.flow || ticket.project) && (
         <div className="mb-2.5 flex flex-wrap gap-1">
           {ticket.epic && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+            <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-[#FBF0DC] text-[#8A5A12]">
               {ticket.epic}
             </span>
           )}
           {ticket.flow && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+            <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-[#E7F3EE] text-[#25694B]">
               {ticket.flow}
             </span>
           )}
           {ticket.project && (
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+            <span className="text-xs font-medium px-1.5 py-0.5 rounded bg-canvas text-[#5F5E5B]">
               {ticket.project}
             </span>
           )}
@@ -186,7 +190,7 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
       {sprint && (() => {
         const dates = formatSprintDates(null, sprint.endDate);
         return (
-          <div className="mb-2.5 flex items-center gap-1.5 text-xs text-gray-500 min-w-0">
+          <div className="mb-2.5 flex items-center gap-1.5 text-xs text-muted min-w-0">
             <span className="truncate">{sprint.title}</span>
             {dates && (
               <>
@@ -205,26 +209,24 @@ export default function TicketCard({ ticket, onClick, isDragging, columnColor = 
           return (
             <div className={`flex items-center gap-1.5 min-w-0 ${inactive ? 'opacity-40' : ''}`}>
               <Avatar name={ticket.assignee.name} className="w-5 h-5 text-[8px]" inactive={inactive} />
-              <span className="text-xs text-gray-500 truncate max-w-[90px]">{ticket.assignee.name}</span>
+              <span className="text-xs text-muted truncate max-w-[110px]" title={ticket.assignee.name}>{firstName(ticket.assignee.name)}</span>
             </div>
           );
         })() : (
-          <span className="text-xs text-gray-500">Unassigned</span>
+          <span className="text-xs text-muted">Unassigned</span>
         )}
 
         <div className="flex items-center gap-1.5 flex-shrink-0">
           {priorityCfg && (
-            <span
-              className="text-xs font-semibold px-1.5 py-0.5 rounded-full"
-              style={{ background: priorityCfg.bg, color: priorityCfg.color, border: `1px solid ${priorityCfg.border}` }}
-            >
+            <span className="flex items-center gap-1.5 text-xs font-medium" style={{ color: priorityCfg.color }}>
+              <span aria-hidden="true" className="w-[7px] h-[7px] rounded-full" style={{ background: priorityCfg.color }} />
               {priorityCfg.label}
             </span>
           )}
           {commentCount > 0 && (
             <span
-              className="flex items-center gap-1 text-xs font-medium px-1.5 py-0.5 rounded-full text-gray-600"
-              style={{ background: '#f3f4f6' }}
+              className="flex items-center gap-1 text-xs text-muted"
+              aria-label={`${commentCount} ${commentCount === 1 ? 'comment' : 'comments'}`}
             >
               <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
