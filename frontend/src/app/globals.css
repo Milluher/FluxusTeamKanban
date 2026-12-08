@@ -230,3 +230,21 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   float: left;
   height: 0;
 }
+
+/* Sign-in page: the playful bits. Kept here rather than inline because they
+   need keyframes and a reduced-motion override. */
+@keyframes auth-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes auth-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+.auth-bob { animation: auth-bob 6s ease-in-out infinite; }
+.auth-wave { display: inline-block; transform-origin: 70% 80%; animation: auth-wave 2.4s ease-in-out infinite; }
+.auth-go { box-shadow: 0 4px 0 #7C2D12; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.auth-go:hover:not(:disabled) { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 6px 0 #7C2D12; }
+.auth-go:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #7C2D12; }
+@media (prefers-reduced-motion: reduce) {
+  .auth-bob, .auth-wave { animation: none; }
+  .auth-go:hover:not(:disabled), .auth-go:active:not(:disabled) { transform: none; }
+}
