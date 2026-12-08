@@ -11,8 +11,11 @@ const prisma = new PrismaClient();
 
 const CLASSIFICATIONS = ['new_product', 'major_feature', 'minor_enhancement'];
 
-/** §17: "The creator should assign at least two people to approve the PRD." */
-const MIN_APPROVERS = 2;
+/**
+ * §17: the fewest approvers a PRD can be published with. Originally two; now
+ * one, so a PRD can go out for sign-off to a single approver.
+ */
+const MIN_APPROVERS = 1;
 
 const DECISIONS = ['approved', 'changes_requested'];
 
@@ -759,7 +762,9 @@ router.post('/:id/publish', authenticate, async (req, res) => {
 
     if (prd.approvers.length < MIN_APPROVERS) {
       return res.status(400).json({
-        error: `A PRD needs at least ${MIN_APPROVERS} approvers before it can be published.`,
+        error: MIN_APPROVERS === 1
+          ? 'Name an approver before publishing this PRD.'
+          : `A PRD needs at least ${MIN_APPROVERS} approvers before it can be published.`,
       });
     }
 
