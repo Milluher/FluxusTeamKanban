@@ -1,9 +1,11 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
-import Image from 'next/image';
 import api from '@/lib/api';
+import AuthLayout, { authButton, authInput, authLabel } from '@/components/AuthLayout';
 
+/** Set a new password from a reset link, in the same playful frame as sign-in. */
 export default function ResetPasswordPage() {
   const router = useRouter();
   const { token } = useParams();
@@ -22,7 +24,7 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     setError('');
     if (form.newPassword !== form.confirmPassword) {
-      setError('Passwords do not match');
+      setError('Those two passwords do not match. Try typing them again.');
       return;
     }
     if (form.newPassword.length < 6) {
@@ -41,80 +43,72 @@ export default function ResetPasswordPage() {
     }
   };
 
-  const inputBase = "w-full rounded-lg px-4 py-2.5 text-base sm:text-sm text-gray-900 placeholder-gray-500 outline-none border border-gray-200 bg-white transition-all duration-150";
+  if (success) {
+    return (
+      <AuthLayout>
+        <div className="flex flex-col gap-4" role="status">
+          <span className="w-14 h-14 rounded-2xl bg-[#E7F3EE] flex items-center justify-center" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25694B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <h1 className="text-[32px] sm:text-[36px] leading-[1.1] font-extrabold tracking-[-0.03em]">You&rsquo;re all set</h1>
+          <p className="text-[15px] text-muted">New password saved. Taking you to sign in now.</p>
+          <Link href="/" className="font-bold text-accent hover:underline self-start">Sign in now</Link>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#f7f8fa] px-4">
-      <div className="w-full max-w-sm">
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8">
-          <div className="flex items-center justify-center gap-2.5 mb-6">
-            <Image src="/logo.png" width={36} height={36} alt="Fluxus" className="rounded-lg" />
-            <span className="text-lg font-bold tracking-tight" style={{ color: '#37352F' }}>FluxusTeam</span>
-          </div>
-
-          {success ? (
-            <div className="text-center">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl mb-3" style={{ background: '#ecfdf5' }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <h2 className="text-base font-bold mb-2" style={{ color: '#37352F' }}>Password updated</h2>
-              <p className="text-sm text-gray-500">Redirecting you to sign in...</p>
-            </div>
-          ) : (
-            <>
-              <div className="mb-6 text-center">
-                <h1 className="text-base font-bold" style={{ color: '#37352F' }}>Set new password</h1>
-                <p className="text-sm text-gray-500 mt-1">Choose a new password for your account.</p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5">New password</label>
-                  <input
-                    type="password"
-                    value={form.newPassword}
-                    onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
-                    className={inputBase}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
-                    onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
-                    placeholder="At least 6 characters"
-                    required
-                    minLength={6}
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1.5">Confirm password</label>
-                  <input
-                    type="password"
-                    value={form.confirmPassword}
-                    onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-                    className={inputBase}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = '#C2410C'; e.currentTarget.style.boxShadow = '0 0 0 3px rgba(194,65,12,0.1)'; }}
-                    onBlur={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.boxShadow = 'none'; }}
-                    placeholder="Repeat new password"
-                    required
-                  />
-                </div>
-                {error && (
-                  <div className="rounded-lg px-4 py-3 text-sm font-medium text-red-700 bg-red-50 border border-red-200">{error}</div>
-                )}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3 sm:py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white transition-all duration-150"
-                  style={{ background: loading ? '#f0a08a' : '#C2410C', opacity: loading ? 0.8 : 1 }}
-                  onMouseEnter={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
-                  onMouseLeave={(e) => { if (!loading) e.currentTarget.style.background = '#C2410C'; }}
-                >
-                  {loading ? 'Saving...' : 'Set new password'}
-                </button>
-              </form>
-            </>
-          )}
-        </div>
+    <AuthLayout>
+      <div className="flex flex-col gap-2.5">
+        <h1 className="text-[32px] sm:text-[36px] leading-[1.1] font-extrabold tracking-[-0.03em]">Fresh start</h1>
+        <p className="text-[15px] text-muted">Pick a new password. Something your future self will remember.</p>
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div>
+          <label htmlFor="reset-new" className={authLabel}>New password</label>
+          <input
+            id="reset-new"
+            type="password"
+            autoComplete="new-password"
+            value={form.newPassword}
+            onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
+            className={authInput}
+            required
+            minLength={6}
+          />
+          <p className="text-xs text-muted mt-1.5">At least 6 characters.</p>
+        </div>
+        <div>
+          <label htmlFor="reset-confirm" className={authLabel}>Type it once more</label>
+          <input
+            id="reset-confirm"
+            type="password"
+            autoComplete="new-password"
+            value={form.confirmPassword}
+            onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+            className={authInput}
+            required
+          />
+        </div>
+
+        {error && (
+          <div role="alert" className="rounded-xl px-4 py-3 text-sm font-medium text-red-700 bg-red-50 border border-red-200">
+            {error}
+          </div>
+        )}
+
+        <button type="submit" disabled={loading} className={authButton}>
+          {loading ? 'Saving…' : 'Save my new password'}
+        </button>
+      </form>
+
+      <p className="text-center text-muted">
+        Remembered it after all? <Link href="/" className="font-bold text-accent hover:underline">Sign in</Link>
+      </p>
+    </AuthLayout>
   );
 }
