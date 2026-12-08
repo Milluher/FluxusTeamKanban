@@ -32,6 +32,8 @@ import InviteMemberModal from '@/components/InviteMemberModal';
 import PresenceTracker, { PresentUser } from '@/components/PresenceTracker';
 import BoardInfo from '@/components/BoardInfo';
 import BacklogSection from '@/components/BacklogSection';
+import { CountBadge, DotBadge, badgeDescription } from '@/components/Badge';
+import { markSeen, useBoardBadges } from '@/lib/boardBadges';
 import BoardColumnPager from '@/components/BoardColumnPager';
 import AppHeader from '@/components/AppHeader';
 import BoardToolbar from '@/components/BoardToolbar';
@@ -115,6 +117,12 @@ export default function BoardPage() {
     const q = new URLSearchParams(window.location.search).get('tab');
     return (BOARD_TABS.some((t) => t.key === q) ? q : 'board') as BoardTab;
   });
+  // Badges on the tabs. Opening Sprints is looking at it, so its dot goes.
+  const badges = useBoardBadges(boardId);
+  useEffect(() => {
+    if (tab === 'sprints' && boardId) markSeen(boardId, 'sprints');
+  }, [tab, boardId]);
+
   const chooseTab = (next: BoardTab) => {
     setTab(next);
     if (typeof window !== 'undefined') {
@@ -607,6 +615,14 @@ export default function BoardPage() {
     .filter((t) => !t.sprintId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 
+  // The Backlog badge: backlog items handed to you that you have not finished,
+  // such as a PRD approval or administrative block. Not the size of the whole
+  // backlog, which is a pile to schedule rather than anything you owe.
+  const doneColumnIds = new Set(board.columns.filter((c) => c.name === 'Done').map((c) => c.id));
+  const myBacklogCount = backlogTickets.filter(
+    (t) => t.assigneeId === currentUser?.id && !doneColumnIds.has(t.columnId)
+  ).length;
+
   const sprintColumns = activeSprint
     ? board.columns.map((col) => ({
         ...col,
@@ -853,7 +869,8 @@ export default function BoardPage() {
         <nav aria-label="Board sections" className="mt-4 flex gap-1 border-b border-line overflow-x-auto no-scrollbar">
           {BOARD_TABS.map((t) => {
             const selected = tab === t.key;
-            const count = t.key === 'backlog' ? backlogTickets.length : null;
+            const count = t.key === 'backlog' ? myBacklogCount : 0;
+            const dot = t.key === 'sprints' && !!badges?.dots.sprints;
             return (
               <button
                 key={t.key}
@@ -863,14 +880,14 @@ export default function BoardPage() {
                   if (t.key === 'board' && !activeSprint) setActiveSprint(currentSprint(sprints));
                 }}
                 aria-current={selected ? 'page' : undefined}
+                aria-label={t.label + badgeDescription(count, dot, 'assigned to you')}
                 className={`-mb-px flex items-center gap-1.5 px-2.5 min-h-[40px] text-sm whitespace-nowrap border-b-2 transition-colors ${
                   selected ? 'border-ink text-ink font-semibold' : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
                 {t.label}
-                {count !== null && count > 0 && (
-                  <span className="text-xs font-medium bg-canvas text-muted rounded px-1.5 py-0.5">{count}</span>
-                )}
+                {count > 0 && <CountBadge count={count} />}
+                {count === 0 && dot && <DotBadge />}
               </button>
             );
           })}

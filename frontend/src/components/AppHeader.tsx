@@ -13,6 +13,8 @@ import ProfileModal from './ProfileModal';
 import Avatar from './Avatar';
 import api from '@/lib/api';
 import { avatarColor } from '@/lib/avatar';
+import { DotFeature, markSeen, useBoardBadges } from '@/lib/boardBadges';
+import { CountBadge, DotBadge, badgeDescription } from './Badge';
 
 type Section = 'boards' | 'admin';
 
@@ -140,6 +142,33 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
   const [panel, setPanel] = useState<Panel | null>(null);
   const togglePanel = (next: Panel) => setPanel((open) => (open === next ? null : next));
 
+  // Badges on the panels, inside a board only: outside one the panels span
+  // every board, and a badge would not say which board needs you.
+  const badges = useBoardBadges(boardId);
+  const badgeFor = (key: Panel) => {
+    if (!badges) return { count: 0, dot: false };
+    if (key === 'initiatives') return { count: badges.initiativesAwaitingMe, dot: badges.dots.initiatives };
+    if (key === 'personas' || key === 'dictionary') return { count: 0, dot: badges.dots[key] };
+    return { count: 0, dot: false };
+  };
+  const panelLabel = (p: { key: Panel; label: string }) => {
+    const { count, dot } = badgeFor(p.key);
+    return p.label + badgeDescription(count, dot, 'waiting for your approval');
+  };
+  const panelBadge = (key: Panel) => {
+    const { count, dot } = badgeFor(key);
+    if (count > 0) return <CountBadge count={count} className="ml-auto" />;
+    if (dot) return <DotBadge className="ml-auto" />;
+    return null;
+  };
+
+  // Opening a panel is looking at it: its dot goes. The count on Initiatives
+  // stays, because that is work still owed.
+  useEffect(() => {
+    if (!boardId || !panel || panel === 'changelog') return;
+    markSeen(boardId, panel as DotFeature);
+  }, [boardId, panel]);
+
   // A notification about an initiative opens it. Arriving on a page with
   // `?initiative=` covers a fresh load and an emailed link; the window event
   // covers the bell, which may navigate within a page that is already mounted.
@@ -253,11 +282,12 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                 key={p.key}
                 onClick={() => togglePanel(p.key)}
                 aria-expanded={panel === p.key}
-                aria-label={p.label}
+                aria-label={panelLabel(p)}
                 className={sideRow(panel === p.key)}
               >
                 <span className="text-muted flex-shrink-0"><PanelIcon>{p.icon}</PanelIcon></span>
                 {p.label === 'Riverly Dictionary' ? 'Dictionary' : p.label}
+                {panelBadge(p.key)}
               </button>
             ))}
             {user.role === 'admin' &&
@@ -352,6 +382,10 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
                     >
                       <span className="text-muted flex-shrink-0"><PanelIcon>{p.icon}</PanelIcon></span>
                       {p.label}
+                      {panelBadge(p.key)}
+                      {badgeFor(p.key).count > 0 || badgeFor(p.key).dot ? (
+                        <span className="sr-only">{badgeDescription(badgeFor(p.key).count, badgeFor(p.key).dot, 'waiting for your approval')}</span>
+                      ) : null}
                     </button>
                   ))}
 
