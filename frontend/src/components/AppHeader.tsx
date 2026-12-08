@@ -140,6 +140,25 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
   const [panel, setPanel] = useState<Panel | null>(null);
   const togglePanel = (next: Panel) => setPanel((open) => (open === next ? null : next));
 
+  // A notification about an initiative opens it. Arriving on a page with
+  // `?initiative=` covers a fresh load and an emailed link; the window event
+  // covers the bell, which may navigate within a page that is already mounted.
+  const [focusInitiative, setFocusInitiative] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    const open = (id: string) => {
+      setFocusInitiative(id);
+      setPanel('initiatives');
+    };
+    const fromUrl = new URLSearchParams(window.location.search).get('initiative');
+    if (fromUrl) open(fromUrl);
+    const onEvent = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (id) open(id);
+    };
+    window.addEventListener('open-initiative', onEvent);
+    return () => window.removeEventListener('open-initiative', onEvent);
+  }, []);
+
   useEffect(() => {
     if (!showMenu) return;
     const onPointerDown = (e: MouseEvent) => {
@@ -387,7 +406,12 @@ export default function AppHeader({ user, current, breadcrumb, actions, boardId,
       )}
 
       {panel === 'initiatives' && user && (
-        <InitiativesSidebar user={user} boardId={boardId} onClose={() => setPanel(null)} />
+        <InitiativesSidebar
+          user={user}
+          boardId={boardId}
+          focusId={focusInitiative}
+          onClose={() => { setPanel(null); setFocusInitiative(undefined); }}
+        />
       )}
 
       {panel === 'changelog' && user && (

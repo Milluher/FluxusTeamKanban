@@ -65,6 +65,9 @@ function toPlainText(s) {
 
 // Same destination the notification bell opens.
 function linkFor(notification) {
+  if (notification.boardId && notification.initiativeId) {
+    return `${FRONTEND_URL}/board/${notification.boardId}?initiative=${notification.initiativeId}`;
+  }
   if (notification.boardId && notification.ticketId) {
     return `${FRONTEND_URL}/board/${notification.boardId}?ticket=${notification.ticketId}`;
   }

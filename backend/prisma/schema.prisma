@@ -32,6 +32,8 @@ model User {
   prds                 Prd[]
   prdAdminBlocks       PrdAdminBlock[] @relation("PrdAdminAssignee")
   prdApprovals         PrdApprover[]   @relation("PrdApproverUser")
+  initiativeApprovals  InitiativeApprover[]
+  initiativeActivity   InitiativeActivity[]
 }
 
 model Board {
@@ -164,6 +166,9 @@ model Notification {
   body      String
   ticketId  String?
   boardId   String?
+  // Set on notifications about an initiative, so the bell can open it. No
+  // relation: the initiative may be removed later and the notification kept.
+  initiativeId String?
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
 
@@ -337,12 +342,58 @@ model Initiative {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
-  createdBy User     @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  // Approval, chosen by the creator when the initiative is created. One that
+  // needs approval starts as a "draft", seen only by its creator, its approvers
+  // and system admins, and becomes "live" when the creator takes it live after
+  // a majority of its approvers have approved. Everything else is "live".
+  requiresApproval Boolean   @default(false)
+  stage            String    @default("live") // "draft" | "live"
+  wentLiveAt       DateTime?
+
+  board     Board                @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  createdBy User                 @relation(fields: [createdById], references: [id], onDelete: Cascade)
   tickets   Ticket[]
+  approvers InitiativeApprover[]
+  activity  InitiativeActivity[]
 
   @@index([status])
   @@index([boardId])
+  @@index([stage])
+}
+
+// Someone the creator asked to approve a draft initiative.
+model InitiativeApprover {
+  id           String    @id @default(uuid())
+  initiativeId String
+  userId       String
+  status       String    @default("pending") // "pending" | "approved"
+  decidedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  initiative Initiative @relation(fields: [initiativeId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([initiativeId, userId])
+  @@index([userId])
+}
+
+// The activity log of an initiative: comments, approvals, approver changes,
+// edits and going live. Kept once the initiative is live.
+model InitiativeActivity {
+  id           String   @id @default(uuid())
+  initiativeId String
+  actorId      String?
+  // "created" | "edited" | "approver_added" | "approver_removed" | "comment"
+  // | "approved" | "approval_withdrawn" | "went_live"
+  type         String
+  body         String?
+  createdAt    DateTime @default(now())
+
+  initiative Initiative @relation(fields: [initiativeId], references: [id], onDelete: Cascade)
+  actor      User?      @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([initiativeId, createdAt])
 }
 
 // --- Personas ---

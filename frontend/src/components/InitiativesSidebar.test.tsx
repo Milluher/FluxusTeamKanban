@@ -213,4 +213,27 @@ describe('InitiativesSidebar', () => {
     expect(onClose).not.toHaveBeenCalled();
     unmount();
   });
+
+  it('marks a draft with its approval count and hides the status switch', async () => {
+    const d = initiative({
+      requiresApproval: true,
+      stage: 'draft',
+      approvers: [
+        { id: 'ap1', userId: other.id, status: 'approved', decidedAt: null, user: { id: other.id, name: other.name } },
+        { id: 'ap2', userId: admin.id, status: 'pending', decidedAt: null, user: { id: admin.id, name: admin.name } },
+      ],
+    });
+    get.mockImplementation((url: string) =>
+      Promise.resolve({ data: url === '/initiatives' ? [d] : url.endsWith('/activity') ? [] : { members: [] } })
+    );
+    const handle = renderToDom(<InitiativesSidebar user={author} boardId="b1" onClose={() => {}} />);
+    await flush();
+    expect(handle.container.textContent).toContain('Draft · 1/2');
+
+    await expand(handle.container, 'Cut onboarding to one day');
+    expect(handle.container.querySelector('[aria-label="Status of Cut onboarding to one day"]')).toBeNull();
+    expect(handle.container.textContent).toContain('Tickets can be linked to it once it is live');
+    expect(handle.container.querySelector('section[aria-label="Approval of Cut onboarding to one day"]')).not.toBeNull();
+    handle.unmount();
+  });
 });

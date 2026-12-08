@@ -156,7 +156,7 @@ describe('CreateTicketModal — the initiative a ticket serves', () => {
     // The field existed only once a ticket had been created, so the moment you
     // actually knew which goal it served was the moment you could not say.
     const { container, unmount } = await open();
-    expect(get).toHaveBeenCalledWith('/initiatives', { params: { boardId: 'b1' } });
+    expect(get).toHaveBeenCalledWith('/initiatives', { params: { boardId: 'b1', stage: 'live' } });
     expect(Array.from(picker(container).options).map((o) => o.value)).toEqual(['', 'i1', 'i2']);
     unmount();
   });

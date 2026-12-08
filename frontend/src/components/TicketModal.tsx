@@ -258,7 +258,7 @@ export default function TicketModal({ ticket, boardId, board, currentUser, sprin
   // elsewhere; that link is kept and shown, it just is not in this list, which
   // is why the select below falls back to the ticket's own initiative.
   useEffect(() => {
-    api.get<Initiative[]>('/initiatives', { params: { boardId } })
+    api.get<Initiative[]>('/initiatives', { params: { boardId, stage: 'live' } })
       .then(({ data }) => setInitiatives(data))
       .catch(() => {});
   }, [boardId]);

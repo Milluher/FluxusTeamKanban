@@ -170,7 +170,7 @@ describe('TicketModal', () => {
 
   it('scopes the initiative list to the board the ticket lives on', async () => {
     const { unmount } = await open();
-    expect(get).toHaveBeenCalledWith('/initiatives', { params: { boardId: 'b1' } });
+    expect(get).toHaveBeenCalledWith('/initiatives', { params: { boardId: 'b1', stage: 'live' } });
     unmount();
   });
 
