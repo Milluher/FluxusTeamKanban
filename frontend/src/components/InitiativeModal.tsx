@@ -40,6 +40,9 @@ const inputFocus = {
 export default function InitiativeModal({ initiative, boardId, onClose, onSaved }: Props) {
   const [title, setTitle] = useState(initiative?.title ?? '');
   const [description, setDescription] = useState(initiative?.description ?? '');
+  // Asked once, at creation. Whether an initiative needs approval is part of
+  // how it is born, so an edit cannot switch it on or off afterwards.
+  const [requiresApproval, setRequiresApproval] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -62,7 +65,7 @@ export default function InitiativeModal({ initiative, boardId, onClose, onSaved 
       // move a board without saying so is a trap.
       const body = initiative
         ? { title, description }
-        : { title, description, boardId: targetBoardId };
+        : { title, description, boardId: targetBoardId, requiresApproval };
       const { data } = initiative
         ? await api.patch<Initiative>(`/initiatives/${initiative.id}`, body)
         : await api.post<Initiative>('/initiatives', body);
@@ -158,6 +161,31 @@ export default function InitiativeModal({ initiative, boardId, onClose, onSaved 
             />
           </div>
 
+          {!initiative && (
+            <label
+              htmlFor="initiative-requires-approval"
+              className="flex items-start gap-2.5 rounded-lg border border-gray-200 px-3 py-2.5 cursor-pointer"
+            >
+              <input
+                id="initiative-requires-approval"
+                type="checkbox"
+                checked={requiresApproval}
+                onChange={(e) => setRequiresApproval(e.target.checked)}
+                className="mt-0.5 h-4 w-4 flex-shrink-0"
+                style={{ accentColor: '#C2410C' }}
+              />
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold" style={{ color: '#37352F' }}>
+                  Needs approval before it goes live
+                </span>
+                <span className="block text-xs text-gray-500 mt-0.5">
+                  It starts as a draft that only you and the approvers you choose can see.
+                  They can comment on it, and you can take it live once most of them approve.
+                </span>
+              </span>
+            </label>
+          )}
+
           {error && (
             <p role="alert" className="px-3 py-2 rounded-lg text-sm bg-red-50 text-red-700 border border-red-200">
               {error}
@@ -179,7 +207,7 @@ export default function InitiativeModal({ initiative, boardId, onClose, onSaved 
             className="flex-1 py-2.5 min-h-[44px] rounded-lg text-sm font-bold text-white disabled:opacity-50"
             style={{ background: '#C2410C' }}
           >
-            {saving ? 'Saving…' : initiative ? 'Save changes' : 'Create Initiative'}
+            {saving ? 'Saving…' : initiative ? 'Save changes' : requiresApproval ? 'Create draft' : 'Create Initiative'}
           </button>
         </div>
       </form>

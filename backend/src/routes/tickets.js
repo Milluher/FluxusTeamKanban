@@ -59,9 +59,15 @@ async function initiativeFitsBoard(initiativeId, boardId) {
 
   const initiative = await prisma.initiative.findUnique({
     where: { id: initiativeId },
-    select: { boardId: true, board: { select: { name: true } } },
+    select: { boardId: true, stage: true, board: { select: { name: true } } },
   });
   if (!initiative) return { ok: false, status: 404, error: 'That initiative no longer exists' };
+
+  // A draft is waiting for approval and is not live yet, so no work can be
+  // pointed at it until it is.
+  if (initiative.stage === 'draft') {
+    return { ok: false, status: 422, error: 'That initiative is still waiting for approval' };
+  }
 
   if (!boardId || initiative.boardId !== boardId) {
     return {

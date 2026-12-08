@@ -6,6 +6,9 @@ import { Initiative, InitiativeStatus, User } from '@/types';
 import { formatTimestamp } from '@/lib/formatDate';
 import RowMenu from './RowMenu';
 import InitiativeModal from './InitiativeModal';
+import InitiativeApproval from './InitiativeApproval';
+import socket from '@/lib/socket';
+import { approvalCount, isDraft } from '@/lib/initiativeApproval';
 
 interface Props {
   user: User;
@@ -15,6 +18,8 @@ interface Props {
    * every board's initiatives and the form asks which board it belongs to.
    */
   boardId?: string;
+  /** An initiative to open as soon as the panel loads, e.g. from a notification. */
+  focusId?: string;
   onClose: () => void;
 }
 
@@ -37,7 +42,9 @@ export const STATUS: Record<InitiativeStatus, { label: string; color: string; bg
  * reason the personas panel is: this is for checking an initiative mid-task,
  * not for reading all of them at once.
  */
-export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
+const DRAFT_BADGE = { color: '#b45309', bg: '#fffbeb', border: '#fde68a' };
+
+export default function InitiativesSidebar({ user, boardId, focusId, onClose }: Props) {
   const [initiatives, setInitiatives] = useState<Initiative[]>([]);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -55,6 +62,43 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
       .catch(() => { if (live) setError('Could not load initiatives.'); })
       .finally(() => { if (live) setLoading(false); });
     return () => { live = false; };
+  }, [boardId]);
+
+  const upsert = (initiative: Initiative) =>
+    setInitiatives((prev) => {
+      const exists = prev.some((i) => i.id === initiative.id);
+      return exists ? prev.map((i) => (i.id === initiative.id ? initiative : i)) : [initiative, ...prev];
+    });
+
+  // Opened from a notification: expand that initiative, fetching it if it is
+  // not in the list (a draft on another board, say).
+  useEffect(() => {
+    if (!focusId || loading) return;
+    setExpanded(focusId);
+    if (initiatives.some((i) => i.id === focusId)) return;
+    api
+      .get<Initiative>(`/initiatives/${focusId}`)
+      .then(({ data }) => { if (data && (!boardId || data.boardId === boardId)) upsert(data); })
+      .catch(() => {});
+    // Only when the target or the loading state changes, not on every list edit.
+  }, [focusId, loading]);
+
+  // Someone else commented, approved, added an approver or took one live. The
+  // server only tells the people who can see the initiative, so refetching is
+  // always safe; a 404 means it is no longer ours to see.
+  useEffect(() => {
+    const onChanged = ({ id, boardId: changedBoard }: { id: string; boardId: string }) => {
+      if (boardId && changedBoard !== boardId) return;
+      api
+        .get<Initiative>(`/initiatives/${id}`)
+        .then(({ data }) => upsert(data))
+        .catch((e: any) => {
+          const status = e?.response?.status;
+          if (status === 404 || status === 403) setInitiatives((prev) => prev.filter((i) => i.id !== id));
+        });
+    };
+    socket.on('initiative-changed', onChanged);
+    return () => { socket.off('initiative-changed', onChanged); };
   }, [boardId]);
 
   useEffect(() => {
@@ -94,12 +138,9 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
   };
 
   const saved = (initiative: Initiative) => {
-    setInitiatives((prev) => {
-      const exists = prev.some((i) => i.id === initiative.id);
-      return exists ? prev.map((i) => (i.id === initiative.id ? initiative : i)) : [initiative, ...prev];
-    });
+    upsert(initiative);
     // A new one opens expanded: you just described it, and the tickets section
-    // is what you do next.
+    // (or, for a draft, choosing approvers) is what you do next.
     setExpanded(initiative.id);
     setEditing(null);
   };
@@ -163,6 +204,8 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
               const status = STATUS[initiative.status] ?? STATUS.in_progress;
               const isOpen = expanded === initiative.id;
               const mine = canEdit(initiative);
+              const draft = isDraft(initiative);
+              const counts = approvalCount(initiative.approvers);
 
               return (
                 <div key={initiative.id} className="rounded-xl border border-gray-200 overflow-hidden">
@@ -184,12 +227,22 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
                         {initiative.title}
                       </span>
                     </button>
-                    <span
-                      className="text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0"
-                      style={{ background: status.bg, color: status.color, border: `1px solid ${status.border}` }}
-                    >
-                      {status.label}
-                    </span>
+                    {draft ? (
+                      <span
+                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0"
+                        style={{ background: DRAFT_BADGE.bg, color: DRAFT_BADGE.color, border: `1px solid ${DRAFT_BADGE.border}` }}
+                        title={`${counts.approved} of ${counts.total} approvers have approved`}
+                      >
+                        Draft · {counts.approved}/{counts.total}
+                      </span>
+                    ) : (
+                      <span
+                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-full whitespace-nowrap flex-shrink-0"
+                        style={{ background: status.bg, color: status.color, border: `1px solid ${status.border}` }}
+                      >
+                        {status.label}
+                      </span>
+                    )}
                     {mine && (
                       <RowMenu
                         label={`Actions for ${initiative.title}`}
@@ -234,7 +287,7 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
                         )}
                       </p>
 
-                      {mine && (
+                      {mine && !draft && (
                         <div
                           className="flex rounded-lg overflow-hidden text-xs font-semibold border border-gray-200 w-fit"
                           role="group"
@@ -262,7 +315,17 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
                         </div>
                       )}
 
-                      {/* The work raised to fulfil it — title and status. */}
+                      {initiative.requiresApproval && (
+                        <InitiativeApproval initiative={initiative} user={user} onChanged={upsert} />
+                      )}
+
+                      {/* The work raised to fulfil it — title and status. A draft
+                          has none yet: tickets can only point at live work. */}
+                      {draft ? (
+                        <p className="pt-2 border-t border-gray-100 text-xs text-gray-500">
+                          Tickets can be linked to it once it is live.
+                        </p>
+                      ) : (
                       <div className="pt-2 border-t border-gray-100">
                         <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
                           {initiative.tickets.length === 0
@@ -303,6 +366,7 @@ export default function InitiativesSidebar({ user, boardId, onClose }: Props) {
                           </ul>
                         )}
                       </div>
+                      )}
 
                       {removing === initiative.id && (
                         <div className="flex items-center gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-2">

@@ -11,6 +11,7 @@ interface AppNotification {
   body: string;
   ticketId?: string;
   boardId?: string;
+  initiativeId?: string | null;
   read: boolean;
   createdAt: string;
 }
@@ -25,6 +26,16 @@ export default function NotificationBell({ userId }: Props) {
   const [pushPermission, setPushPermission] = useState<NotificationPermission | 'unsupported'>('unsupported');
   const panelRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Where a notification leads. One about an initiative opens that initiative
+  // in the initiatives panel on its board.
+  const openTarget = useCallback((n: AppNotification) => {
+    if (n.boardId && n.initiativeId) {
+      router.push(`/board/${n.boardId}?initiative=${n.initiativeId}`);
+      window.dispatchEvent(new CustomEvent('open-initiative', { detail: n.initiativeId }));
+    } else if (n.boardId && n.ticketId) router.push(`/board/${n.boardId}?ticket=${n.ticketId}`);
+    else if (n.boardId) router.push(`/board/${n.boardId}`);
+  }, [router]);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
@@ -55,12 +66,11 @@ export default function NotificationBell({ userId }: Props) {
       });
       desktop.onclick = () => {
         window.focus();
-        if (n.boardId && n.ticketId) router.push(`/board/${n.boardId}?ticket=${n.ticketId}`);
-        else if (n.boardId) router.push(`/board/${n.boardId}`);
+        openTarget(n);
         desktop.close();
       };
     } catch {}
-  }, [router]);
+  }, [openTarget]);
 
   const unread = notifications.filter((n) => !n.read).length;
 
@@ -111,8 +121,7 @@ export default function NotificationBell({ userId }: Props) {
       setNotifications((prev) => prev.map((x) => x.id === n.id ? { ...x, read: true } : x));
     }
     setOpen(false);
-    if (n.boardId && n.ticketId) router.push(`/board/${n.boardId}?ticket=${n.ticketId}`);
-    else if (n.boardId) router.push(`/board/${n.boardId}`);
+    openTarget(n);
   };
 
   const timeAgo = (iso: string) => {

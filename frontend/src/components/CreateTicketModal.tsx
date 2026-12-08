@@ -122,7 +122,7 @@ export default function CreateTicketModal({ columnId, boardId, board, onClose, o
   // another board, so the picker offers this board's — which is also the list
   // the initiatives panel shows while you are on this board.
   useEffect(() => {
-    api.get<Initiative[]>('/initiatives', { params: { boardId } })
+    api.get<Initiative[]>('/initiatives', { params: { boardId, stage: 'live' } })
       .then(({ data }) => setInitiatives(data))
       .catch(() => {});
   }, [boardId]);

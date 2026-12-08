@@ -136,6 +136,43 @@ export interface Persona {
 
 export type InitiativeStatus = 'in_progress' | 'achieved';
 
+/**
+ * An initiative that needs approval is a "draft" until its creator takes it
+ * live, which they can only do once a majority of its approvers have approved.
+ * Every other initiative is "live" from the moment it is created.
+ */
+export type InitiativeStage = 'draft' | 'live';
+
+/** Someone asked to approve a draft initiative. */
+export interface InitiativeApprover {
+  id: string;
+  userId: string;
+  status: 'pending' | 'approved';
+  decidedAt: string | null;
+  createdAt?: string;
+  user: { id: string; name: string };
+}
+
+export type InitiativeActivityType =
+  | 'created'
+  | 'edited'
+  | 'approver_added'
+  | 'approver_removed'
+  | 'comment'
+  | 'approved'
+  | 'approval_withdrawn'
+  | 'went_live';
+
+/** One line of an initiative's activity log, comments included. */
+export interface InitiativeActivity {
+  id: string;
+  type: InitiativeActivityType;
+  body: string | null;
+  createdAt: string;
+  /** Null when the person's account has since been removed. */
+  actor: { id: string; name: string } | null;
+}
+
 /** A ticket raised to fulfil an initiative — title and status only, by design. */
 export interface InitiativeTicket {
   id: string;
@@ -163,6 +200,13 @@ export interface Initiative {
    * one still reports its own board.
    */
   tickets: InitiativeTicket[];
+  /** Chosen at creation. Absent on rows from before approval existed. */
+  requiresApproval?: boolean;
+  /** Absent on rows from before approval existed, which are all live. */
+  stage?: InitiativeStage;
+  wentLiveAt?: string | null;
+  /** Everyone asked to approve it, and where each of them stands. */
+  approvers?: InitiativeApprover[];
 }
 
 /** A Riverly Dictionary entry: a term on one board, defined by whoever added it. */
@@ -274,6 +318,7 @@ export interface Notification {
   body: string;
   ticketId?: string;
   boardId?: string;
+  initiativeId?: string | null;
   read: boolean;
   createdAt: string;
 }
