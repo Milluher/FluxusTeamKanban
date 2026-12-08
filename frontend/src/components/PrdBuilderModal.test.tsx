@@ -418,14 +418,24 @@ describe('PrdBuilderModal', () => {
     unmount();
   });
 
-  it('refuses to publish with fewer than two approvers, and says so', async () => {
-    const { container, unmount } = open(prd({ ...complete, approvers: [approver()] }));
+  it('refuses to publish with no approver, and says so', async () => {
+    const { container, unmount } = open(prd({ ...complete, approvers: [] }));
     await flush();
     button(container, 'Publish').click();
     await flush();
 
     expect(post).not.toHaveBeenCalled();
-    expect(container.querySelector('[role="alert"]')?.textContent).toContain('1 more approver');
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain('Name an approver before publishing');
+    unmount();
+  });
+
+  it('publishes with a single approver', async () => {
+    const { container, unmount } = open(prd({ ...complete, approvers: [approver()] }));
+    await flush();
+    button(container, 'Publish').click();
+    await flush();
+
+    expect(post).toHaveBeenCalled();
     unmount();
   });
 

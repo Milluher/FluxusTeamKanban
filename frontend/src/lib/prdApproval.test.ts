@@ -70,15 +70,15 @@ describe('isWritable', () => {
 });
 
 describe('approverShortfall', () => {
-  it('names how many more are needed, in the plural that fits', () => {
-    expect(approverShortfall({ approvers: [] } as Pick<Prd, 'approvers'>)).toContain('2 more approvers');
-    expect(approverShortfall({ approvers: [approver('pending')] } as Pick<Prd, 'approvers'>)).toContain('1 more approver');
+  it('asks for an approver when there are none', () => {
+    expect(approverShortfall({ approvers: [] } as Pick<Prd, 'approvers'>)).toBe('Name an approver before publishing.');
   });
 
-  it('is satisfied at the minimum', () => {
+  it('is satisfied by a single approver', () => {
+    expect(MIN_APPROVERS).toBe(1);
+    expect(approverShortfall({ approvers: [approver('pending')] } as Pick<Prd, 'approvers'>)).toBeNull();
     const two = [approver('pending'), approver('pending', 'a2')];
     expect(approverShortfall({ approvers: two } as Pick<Prd, 'approvers'>)).toBeNull();
-    expect(MIN_APPROVERS).toBe(2);
   });
 });
 

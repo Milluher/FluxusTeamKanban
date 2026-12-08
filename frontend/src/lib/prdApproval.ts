@@ -1,7 +1,10 @@
 import { Prd } from '@/types';
 
-/** §17: "The creator should assign at least two people to approve the PRD." */
-export const MIN_APPROVERS = 2;
+/**
+ * §17: the fewest approvers a PRD can be published with. Originally two; now
+ * one. Mirrors the server, which is what enforces it.
+ */
+export const MIN_APPROVERS = 1;
 
 export type ApprovalState =
   /** Still a draft, or nobody named yet. */
@@ -62,6 +65,7 @@ export function isWritable(prd: Pick<Prd, 'status' | 'approvers'>): boolean {
 export function approverShortfall(prd: Pick<Prd, 'approvers'>): string | null {
   const total = (prd.approvers ?? []).length;
   if (total >= MIN_APPROVERS) return null;
+  if (MIN_APPROVERS === 1) return 'Name an approver before publishing.';
   const needed = MIN_APPROVERS - total;
   return `Name ${needed} more approver${needed === 1 ? '' : 's'} — a PRD needs at least ${MIN_APPROVERS}.`;
 }

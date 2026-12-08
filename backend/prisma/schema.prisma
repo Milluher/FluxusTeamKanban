@@ -536,7 +536,7 @@ model PrdAdminBlock {
 
 // §17 Approval.
 //
-// The author names at least two approvers — enforced when publishing, since
+// The author names at least one approver — enforced when publishing, since
 // that is the moment they are told. Each is pending until they act; the PRD
 // counts as approved once all of them have approved.
 //
