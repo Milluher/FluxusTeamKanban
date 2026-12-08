@@ -34,6 +34,7 @@ model User {
   prdApprovals         PrdApprover[]   @relation("PrdApproverUser")
   initiativeApprovals  InitiativeApprover[]
   initiativeActivity   InitiativeActivity[]
+  boardFeatureSeen     BoardFeatureSeen[]
 }
 
 model Board {
@@ -58,6 +59,22 @@ model Board {
   personas        Persona[]
   dictionaryTerms DictionaryTerm[]
   initiatives     Initiative[]
+  featureSeen     BoardFeatureSeen[]
+}
+
+// When someone last opened one feature of a board, for its dot badge.
+// feature: "initiatives" | "dictionary" | "personas" | "sprints"
+model BoardFeatureSeen {
+  id      String   @id @default(uuid())
+  userId  String
+  boardId String
+  feature String
+  seenAt  DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, boardId, feature])
 }
 
 model BoardMember {
@@ -194,6 +211,8 @@ model Sprint {
   endDate   DateTime?
   status    String   @default("backlog")
   createdAt DateTime @default(now())
+  // When it last started or ended, for the Sprints dot badge.
+  statusChangedAt DateTime?
   board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
   tickets   Ticket[]
   sprintHistories SprintHistory[]

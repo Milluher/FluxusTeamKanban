@@ -231,6 +231,9 @@ router.patch('/:id/sprints/:sprintId', authenticate, async (req, res) => {
       const allowed = ['backlog', 'active', 'completed'];
       if (!allowed.includes(status)) return res.status(400).json({ error: 'Invalid status. Must be backlog, active, or completed.' });
       updateData.status = status;
+      // Starting or ending a sprint is what lights the Sprints dot.
+      const before = await prisma.sprint.findUnique({ where: { id: req.params.sprintId }, select: { status: true } });
+      if (before && before.status !== status) updateData.statusChangedAt = new Date();
     }
     if (startDate !== undefined) updateData.startDate = startDate ? new Date(startDate) : null;
     if (endDate !== undefined) updateData.endDate = endDate ? new Date(endDate) : null;
