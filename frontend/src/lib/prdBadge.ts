@@ -6,7 +6,7 @@ import { approvalCount, approvalState } from './prdApproval';
  *
  * Shared between the product cards on the canvas and the builder's own header,
  * the way `columnStyle` is shared between a board and "My tickets" — a document
- * that reads "1 of 2 approved" in one place must not read "Published" in the
+ * that reads "Pending approval (1/2)" in one place must not read "Published" in the
  * other.
  *
  * The label is the most useful true thing about the document at a glance, which
@@ -35,10 +35,12 @@ export function prdBadge(prd: Pick<Prd, 'status' | 'approvers'>): PrdBadge {
     return { label: 'Changes requested', bg: '#fef2f2', fg: '#b91c1c', bd: '#fecaca' };
   }
   if (state === 'pending') {
+    // Published and in use, but not every approver has approved yet. It goes
+    // live regardless; the note says so, with how far approval has got.
     const { approved, total } = approvalCount(prd);
-    return { label: `${approved} of ${total} approved`, bg: '#eff6ff', fg: '#1d4ed8', bd: '#bfdbfe' };
+    return { label: `Pending approval (${approved}/${total})`, bg: '#eff6ff', fg: '#1d4ed8', bd: '#bfdbfe' };
   }
-  // Published with nobody named. Publishing enforces a minimum of two
-  // approvers, so this is only reachable on a document that predates that.
+  // Published with nobody named. Publishing needs at least one approver, so
+  // this is only reachable on a document that predates that rule.
   return { label: 'Published', bg: '#ecfdf5', fg: '#047857', bd: '#a7f3d0' };
 }

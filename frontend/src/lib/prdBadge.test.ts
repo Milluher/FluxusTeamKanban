@@ -17,7 +17,7 @@ describe('prdBadge', () => {
     // More useful at a glance than "Published": the question about a circulated
     // document is how far through sign-off it is.
     expect(prdBadge(prd('published', [approver('approved'), approver('pending', 'a2')])).label)
-      .toBe('1 of 2 approved');
+      .toBe('Pending approval (1/2)');
   });
 
   it('lets a change request outrank the approvals, as the state does', () => {

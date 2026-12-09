@@ -447,7 +447,7 @@ export default function PrdBuilderModal({
             <p className="px-3 py-2 rounded-lg text-sm bg-amber-50 text-amber-800 border border-amber-200">
               {changesRequested
                 ? 'An approver asked for changes. Keep editing — the tasks already raised stay where they are.'
-                : 'Published and out for approval. You can still edit every section, including the administrative blocks, until all approvers have approved.'}
+                : 'Published, pending approval. The PRD is live while approvers review it, and you can still edit every section, including the administrative blocks, until all of them have approved.'}
             </p>
           )}
 
@@ -780,8 +780,9 @@ export default function PrdBuilderModal({
           <div className="pt-1">
             <span className="block text-xs font-semibold text-gray-500 mb-1">§17 Approval</span>
             <p className="text-xs text-gray-500 mb-2.5">
-              At least two people must sign this off. They are asked, and see it on their board,
-              the moment the PRD is published — or straight away if you add them after that.
+              At least one person must be named to sign this off. They are asked, and see it on their board,
+              the moment the PRD is published, or straight away if you add them after that. The PRD
+              is live once published and shows as pending approval until every approver has approved.
             </p>
 
             <div className="space-y-2">
