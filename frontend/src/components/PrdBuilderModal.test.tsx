@@ -188,7 +188,7 @@ describe('PrdBuilderModal', () => {
     expect(field(container, 'overview').disabled).toBe(false);
     // Already published — there is nothing left to publish.
     expect(button(container, 'Publish')).toBeUndefined();
-    expect(container.textContent).toContain('out for approval');
+    expect(container.textContent).toContain('pending approval');
     unmount();
   });
 
@@ -513,7 +513,7 @@ describe('PrdBuilderModal', () => {
     const { container, unmount } = open(live, true, author);
     await flush();
     expect(field(container, 'overview').disabled).toBe(false);
-    expect(container.textContent).toContain('out for approval');
+    expect(container.textContent).toContain('pending approval');
     unmount();
   });
 
@@ -522,7 +522,7 @@ describe('PrdBuilderModal', () => {
       prd({ ...complete, status: 'published', publishedAt: '2026-10-02T00:00:00.000Z', approvers: [approver({ status: 'approved' }), twoApprovers[1]] })
     );
     await flush();
-    expect(pending.container.textContent).toContain('1 of 2 approved');
+    expect(pending.container.textContent).toContain('Pending approval (1/2)');
     pending.unmount();
 
     const done = open(
